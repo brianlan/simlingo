@@ -90,6 +90,59 @@ snapshot_download(
 
 ---
 
+## Pre-trained Checkpoint (Open Source)
+
+**SimLingo has released a pre-trained checkpoint** on HuggingFace: `RenzKa/simlingo`
+
+### Download Checkpoint
+
+```bash
+# Using huggingface-cli
+huggingface-cli download RenzKa/simlingo --local-dir /ssd4/models/simlingo-checkpoint --local-dir-use-symlinks False
+
+# Or using Python
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="RenzKa/simlingo",
+    local_dir="/ssd4/models/simlingo-checkpoint",
+    local_dir_use_symlinks=False
+)
+```
+
+### Checkpoint Contents
+
+```
+/ssd4/models/simlingo-checkpoint/simlingo/checkpoints/epoch=013.ckpt/
+├── pytorch_model.pt              # Main model weights (use this for inference)
+├── checkpoint/                   # DeepSpeed checkpoint files (8 GPUs)
+│   ├── mp_rank_00_model_states.pt
+│   ├── zero_pp_rank_*_mp_rank_*_optim_states.pt
+│   └── ...
+├── zero_to_fp32.py               # Conversion utility
+└── latest                        # Symlink to latest
+```
+
+### Inference & Evaluation
+
+**For closed-loop driving evaluation** (requires CARLA 0.9.15):
+```bash
+# Update checkpoint path in start_eval_simlingo.py (line 174)
+"checkpoint": "/ssd4/models/simlingo-checkpoint/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt"
+
+# Run Bench2Drive evaluation
+conda activate /ssd4/envs/simlingo_py310_torch271
+export PYTHONPATH=/home/rlan/projects/simlingo:$PYTHONPATH
+python start_eval_simlingo.py
+```
+
+**For language-only evaluation** (VQA, commentary metrics - no CARLA needed):
+```bash
+python simlingo_training/eval.py
+```
+
+---
+
 ## Dataset Setup
 
 ### Directory Structure
@@ -378,12 +431,14 @@ WANDB_DISABLED=true python simlingo_training/train.py experiment=debug
 - **Model paths**: Use absolute paths for HuggingFace models (`/ssd4/models/OpenGVLab/InternVL2-1B`)
 - **Symlinks**: Required for data as code expects relative paths
 - **Dataset**: Current minimal dataset ~19GB, full dataset ~4TB
+- **Pre-trained Checkpoint**: Available at `RenzKa/simlingo` (epoch 13, used for paper results)
 
 ---
 
-## Contact
+## Resources
 
-For issues or questions, refer to:
 - SimLingo GitHub: https://github.com/RenzKa/simlingo
-- InternVL2: https://huggingface.co/OpenGVLab/InternVL2-1B
+- SimLingo Model (checkpoint): https://huggingface.co/RenzKa/simlingo
+- InternVL2 Base Model: https://huggingface.co/OpenGVLab/InternVL2-1B
 - Dataset: https://huggingface.co/datasets/RenzKa/simlingo
+- Paper: CVPR 2025 Highlight
