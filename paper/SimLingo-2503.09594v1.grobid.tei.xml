@@ -1,0 +1,2519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main"></title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2025-03-12">12 Mar 2025</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct>
+					<analytic>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2025-03-12">12 Mar 2025</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">BFCC962ACEFB3AAB19E86163C2A60D60</idno>
+					<idno type="arXiv">arXiv:2503.09594v1[cs.CV]</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.8.3-SNAPSHOT" ident="GROBID" when="2026-01-14T09:46+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">933f01c</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=false, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[persName,figure,ref,biblStruct,formula,s], flavor=null</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract/>
+		</profileDesc>
+	</teiHeader>
+	<facsimile>
+		<surface n="1" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="2" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="3" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="4" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="5" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="6" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="7" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="8" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="9" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="10" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="11" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="12" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="13" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="14" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="15" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="16" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="17" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="18" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="19" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="20" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="21" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+		<surface n="22" ulx="0.0" uly="0.0" lrx="612.0" lry="792.0"/>
+	</facsimile>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1.">Introduction</head><p>In recent years vision language models (VLMs) <ref type="bibr" target="#b11">[12,</ref><ref type="bibr" target="#b35">36,</ref><ref type="bibr" target="#b36">37,</ref><ref type="bibr" target="#b57">58]</ref> demonstrated their capacity for having a broad knowledge about the world and being able to generalize to unseen prompts. Incorporating these capabilities into autonomous driving systems has the potential to enhance robustness in diverse, rare scenarios and enable smoother humanmachine interaction. The field of vision-driven robotics has begun to leverage pre-trained vision language models (VLMs) to enhance performance as models are better in understanding and adapting to unfamiliar environments and in following natural language commands <ref type="bibr" target="#b6">[7,</ref><ref type="bibr" target="#b31">32,</ref><ref type="bibr" target="#b68">69]</ref>. In end-to-end autonomous driving the introduction of VLMs into the driving models also gained traction <ref type="bibr" target="#b2">[3,</ref><ref type="bibr" target="#b24">25,</ref><ref type="bibr" target="#b52">53]</ref>. VLMs are used to improve planning performance <ref type="bibr" target="#b50">[51,</ref><ref type="bibr" target="#b65">66]</ref> or enable vision-language capabilities in the form of visual question answering (VQA) tailored around driving scenes <ref type="bibr" target="#b43">[44,</ref><ref type="bibr" target="#b44">45]</ref>. VQA is a promising way to test a model's ability to comprehend the scene and understand the significance of objects for their behavior. However, when evaluating this understanding only in language space, it can be completely disentangled from the actual driving decision (e.g. the model claims to see a red traffic light but the actions indicate to accelerate). We argue that only aligned language interactions -where the model's actions adapt in response to language cues -can provide causal evidence of true language understanding. To address this challenge of aligning language understanding with driving actions, we propose Action Dreaming -a new dataset to improve align-ment and a benchmark for evaluating how language inputs influence actions without executing dangerous instructions. When generating instruction-action pairs post-hoc on existing expert data, the action can be inferred from visual cues alone. Therefore, the model does not need to pay attention to the language instruction. This results in a misalignment between language and action. To address this, we propose a novel data-collection technique where we simulate multiple possible futures for a given state. We train and test on a set of diverse instruction-action pairs for the same visual context, ensuring that the model listens to the instruction. The second main focus is the driving performance. Many works that combine VLMs with driving evaluate their performance in either overly simplistic environments (e.g., HighwayEnv) <ref type="bibr" target="#b13">[14,</ref><ref type="bibr" target="#b14">15,</ref><ref type="bibr" target="#b40">41,</ref><ref type="bibr" target="#b60">61]</ref> or in an open-loop setting (e.g., NuScenes planning) <ref type="bibr" target="#b24">[25,</ref><ref type="bibr" target="#b42">43,</ref><ref type="bibr" target="#b52">53,</ref><ref type="bibr" target="#b54">55]</ref>. We rigorously test our models on a challenging closed-loop benchmark. Contributions. (1) A VLM-based driving model that achieves state-of-the-art driving performance on the official CARLA Leaderboard 2.0 and the local benchmark Bench2Drive in the CARLA simulator. (2) A new task (Action Dreaming), which comes with a methodology to collect instruction-action pairs and a benchmark to evaluate the connection of language and action understanding without having to execute unsafe actions. (3) A generalist model that achieves not only good driving performance but also includes several language related tasks in the same model.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.">Related Work</head><p>End-to-end autonomous driving. End-to-end training based on Imitation Learning (IL) <ref type="bibr" target="#b7">[8,</ref><ref type="bibr" target="#b25">26,</ref><ref type="bibr" target="#b48">49,</ref><ref type="bibr" target="#b61">62]</ref> is the dominant approach for state-of-the-art methods on the CARLA Leaderboard (LB) 1.0 <ref type="bibr" target="#b0">[1]</ref>. With the introduction of the CARLA Leaderboard 2.0 <ref type="bibr" target="#b1">[2]</ref> the driving task became fundamentally harder. This is shown by applying one of the leading methods of LB 1.0 (TransFuser) zero-shot to the new LB 2.0, which obtains a huge drop in driving score <ref type="bibr">(66.32</ref> to 0.58). Most state-of-the-art end-to-end methods incorporate auxiliary outputs and rely on multiple sensors like camera combined with LiDAR <ref type="bibr" target="#b7">[8,</ref><ref type="bibr" target="#b12">13,</ref><ref type="bibr" target="#b25">26,</ref><ref type="bibr" target="#b48">49,</ref><ref type="bibr" target="#b49">50]</ref>. However, there is a growing interest in deploying camerafirst models, as shown by industry players <ref type="bibr" target="#b2">[3,</ref><ref type="bibr" target="#b53">54]</ref> and academic work like DriveCoT <ref type="bibr" target="#b58">[59]</ref> and TCP <ref type="bibr" target="#b61">[62]</ref> show competitive results with using only camera images. We follow this approach and exclude expensive sensors like LIDAR. Language models for driving. Most state-of-the-art driving models introduce domain-specific architectures <ref type="bibr" target="#b12">[13,</ref><ref type="bibr" target="#b23">24,</ref><ref type="bibr" target="#b25">26]</ref>. However, with the recent progress with large language models and vision language models, those generalist architectures have been integrated into driving systems. Multimodal LLM-based driving frameworks such as LLM-Driver <ref type="bibr" target="#b9">[10]</ref>, DriveGPT4 <ref type="bibr" target="#b62">[63]</ref>, and DriveLM <ref type="bibr" target="#b52">[53]</ref> utilize foundation models with inputs from different modalities for driving.</p><p>GPT-Driver <ref type="bibr" target="#b41">[42]</ref> and LanguageMPC <ref type="bibr" target="#b47">[48]</ref> fine-tune Chat-GPT as a motion planner using text. Knowledge-driven approaches <ref type="bibr" target="#b14">[15,</ref><ref type="bibr" target="#b60">61]</ref> are also adopted to make decisions based on common-sense knowledge. However, most of these works are evaluated primarily through qualitative analysis in open-loop settings like NuScenes or in simplified driving environments like the HighwayEnv <ref type="bibr" target="#b13">[14,</ref><ref type="bibr" target="#b14">15,</ref><ref type="bibr" target="#b40">41,</ref><ref type="bibr" target="#b60">61]</ref>. FED <ref type="bibr" target="#b65">[66]</ref> uses a VLM for closed-loop driving by using language to provide feedback during training. LMDrive <ref type="bibr" target="#b50">[51]</ref> proposes an end-to-end closed-loop driving model that can follow a limited set of human instructions. However, when evaluated on commonly used driving benchmarks, it is far behind state-of-the-art driving models <ref type="bibr" target="#b33">[34]</ref>. DriveMLM <ref type="bibr" target="#b59">[60]</ref> also includes instruction following but unlike ours it uses an off-the-shelf motion planner and is not trained end-to-end.</p><p>Several studies have integrated language understanding into autonomous driving systems through Visual Question Answering (VQA). However, many approaches either limit their evaluation to open-loop settings <ref type="bibr" target="#b24">[25,</ref><ref type="bibr" target="#b38">39,</ref><ref type="bibr" target="#b52">53]</ref> or do not involve action prediction at all <ref type="bibr" target="#b39">[40,</ref><ref type="bibr" target="#b43">44,</ref><ref type="bibr" target="#b44">45]</ref>. So far, open-loop models are far behind when tested on closedloop benchmarks <ref type="bibr" target="#b22">[23,</ref><ref type="bibr" target="#b30">31,</ref><ref type="bibr" target="#b42">43]</ref>. There is no evidence that open-loop results transfer to closed-loop, making ablations and claims unreliable <ref type="bibr" target="#b26">[27]</ref>. This highlights that bridging this gap requires major changes in training, architecture, control, and data composition.</p><p>Additionally, there is a fundamental lack of systematic evaluation of instructionfollowing abilities, particularly when looking at the alignment of instruction and action.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.">Method</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.1.">Task overview</head><p>Driving. The driving objective is to reach a specified target location on a given map while passing predetermined intermediate locations in the CARLA <ref type="bibr" target="#b17">[18]</ref> autonomous driving simulator. The map includes diverse environments such as highways, urban streets, residential areas, and rural settings, all of which must be navigated under various weather conditions, including clear daylight, sunset, rain, fog, and nighttime scenarios. Along the way, the agent must manage dense occurrences of various complex scenarios such as encountering jaywalkers, navigating parking exits, executing unprotected turns, merging into ongoing traffic, passing construction sites, or avoiding vehicles with an opened door. Vision-Language Understanding. In addition, the model needs to solve a diverse set of language tasks, including describing the current decision and action in natural language (Commentary) and answering questions about the simulated driving scene (VQA). The task of Commentary answers the question "What should the ego vehicle do next and why?". The answer refers to the path (e.g. chang-</p><p>LLM tokenizer ... ... ... ... ... ... ... MLP MLP Front view tiles pre-trained Qwen2-0.5B Language prompt Dreamer flag + InternViT-300M Pixel Unshuffle MLP GPS Target Points (TP) or Language Command (HLC) LLM tokenizer Token Interleaver Language predictions Temporal speed waypoints Geometric path waypoints Path wp queries Speed wp queries All embeddings get processed by an LLM which we finetune with LoRA to predict language and actions. The action output utilizes a disentangled representation with both temporal speed waypoints and geometric path waypoints for improved lateral control.</p><p>ing lanes, going around objects) and the speed together with the reason for both. Additionally, we run Commentary by default in our final model during inference. This means the final driving model acts in a Chain-of-Thought setting, where first the action and reason are predicted in language space, and then the action is predicted, conditioned on the generated commentary. Action Dreaming. The third task combines vision-language understanding with the ability to align it with the action space. We task the model with a wide variety of instructions including change of speed, lane changes, driving towards specific objects, or other navigational changes. This includes common instructions that can occur during normal driving but also out-of-distribution instructions (e.g., crashing into objects) that should never be executed in the real world but are indicative of the model's understanding of diverse instructions. This tests whether the model's language capabilities are aligned with the action space. Since we do not want to execute those actions we call this the Action Dreaming mode. We provide the model with a language instruction and the model needs to predict the corresponding action.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.2.">Datasets</head><p>Driving. We utilize the privileged rule-based expert PDMlite <ref type="bibr" target="#b5">[6,</ref><ref type="bibr" target="#b52">53]</ref> to collect our driving dataset in the CARLA simulator. We use three sets of routes with scenarios for data collection: (1) training routes of TransFuser <ref type="bibr" target="#b12">[13]</ref> of Town 1-10 which we converted to support Leaderboard 2.0.</p><p>(2) We divide the official CARLA LB 2.0 routes of Town 12 and Town 13 into shorter segments centered around a single scenario to reduce trivial data (e.g., driving straight without any hazardous events) and to simplify data man-agement as proposed by <ref type="bibr" target="#b12">[13,</ref><ref type="bibr" target="#b34">35]</ref>. (3) With the introduction of LB 2.0, the maximum distance between navigational target points increased from 50 to 200 meters. The routes with one scenario often fall within this distance, causing a distribution shift, as the next target point is at the end of the route (i.e., closer than 200m) rather than after 200 meters. Consequently, we employ a set of longer routes, featuring three scenarios per route. To ensure balance of scenario types, we adjust the number of routes per scenario (i.e., upsampling routes with rare scenarios), apply random weather augmentation, and modify how far scenarios get spawned by ±10%. Overall, we collect 3.1 million samples at 4 fps. Vision-Language Understanding. For the vision-language understanding data we apply the heuristics of DriveLM <ref type="bibr" target="#b52">[53]</ref> to generate VQA labels for our driving dataset. We use Town 12 for training and Town 13 for evaluation. For the commentary task, we generate new labels as this task is not part of the DriveLM labels. Similarly, we use privileged information during data collection and the logic of the rulebased expert to generate explanations. More precisely, we use the leading object obtained from the experts' Intelligent Driver Model (IDM) <ref type="bibr" target="#b55">[56]</ref> as well as information about changing the path to swerve around objects. In addition, we use heuristics based on the ego waypoints to distinguish between driving intentions like starting from stop or keep driving at the same speed. Action Dreaming. To align language with the action space we need data with paired instruction and action. Relying solely on the actual actions executed by the expert for generating instructions post-hoc, results in labels that can be entirely inferred from the available visual information, thus making it unnecessary to process the language instructions. To address this limitation, generating multiple alternative instructions and actions for the same visual context forces the model to listen to the instruction. For the original dataset, we store a non-exhaustive portion of the simulator's state, such as the positions of other vehicles and their speeds. We utilize the "world-on-rails" assumption <ref type="bibr" target="#b8">[9]</ref> (i.e., all other dynamic agents are treated as being on fixed paths and are unresponsive to environmental changes, akin to replaying the original simulation) for other actor and approximate the ego vehicle's dynamics using a kinematic bicycle model. This allows us to simulate different possible future trajectories of the ego vehicle and perform collision checks with other agents without needing to execute the actions. This dataset incorporates several types of new trajectories, such as lane changes (including movements onto sidewalks or parking lanes), speed adjustments, driving toward specific objects (e.g., traffic cones, signs, vehicles) potentially causing collisions, and crossing particular road markings like stop signs or stop lines. For each alternative instruction-action pair we also have a flag if this action would be safe to execute and a language label describing if the action can be executed or not together with the reason in case not. We use Town 12 for training and Town 13 for validation. More details about the data collection and labelling procedure can be found in Appendix A.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.3.">Architecture</head><p>SimLingo is built on top of the InternVL-2 architecture <ref type="bibr" target="#b19">[20]</ref> with additional input modalities and output heads. Fig. <ref type="figure" target="#fig_1">2</ref> shows an overview of the SimLingo architecture.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Input Representation.</head><p>SimLingo uses a camera image to navigate the environment. We input the camera image I ∈ R H×W , navigational information in the form of either the next two GPS target points TP or a high-level language command HLC (e.g. "turn left"), and the ego vehicle's speed v. Additionally, we input a task prompt with information about the current task. We differentiate between 4 task prompts p task : (1) Driving without language predictions: "Predict the waypoints." (2) Commentary + Driving: "What should the ego do next?" (3) VQA + Driving: "Q: 〈question〉?" (4) Action Dreaming: "〈Dreamer flag〉〈instruction〉." For the 〈Dreamer flag〉 we differentiate between two modes: when activated the model should predict actions aligned with the instruction, when deactivated, the model needs to reject unsafe instructions. All input information is part of the global LLM prompt p global , which has the following structure: "〈image features e I 〉\n Current speed: 〈v〉m/s. Command: 〈nav. features e nav 〉. 〈task prompt p task 〉." All parts inside 〈〉 get replaced by the corresponding feature embeddings.</p><p>Output Representation. The output consists of two modalities: action and language. For any language prediction l we use standard auto-regressive token prediction. For the action representation, we use a disentangled repre-sentation with (1) temporal speed waypoints w ∈ R Nw×2 , with N w future coordinates with one coordinate every 0.25 seconds. This represents the location of the ego vehicle at a specific time in the future. Also, we predict (2) geometric path waypoints p ∈ R Np×2 , with N p future coordinates with one coordinate every meter. This represents future positions of the ego vehicle independently of the time to reach them. From the temporal waypoints w we obtain a target speed and from the geometric waypoints p a target angle. We then use two PID controllers to get the steering angle and acceleration. We noticed that using only temporal waypoints for steering and speed led to steering problems, especially during turns or when swerving around obstacles. By using path waypoints, we achieve denser supervision, as we also predict the path when the vehicle is stationary, leading to improved steering behavior. To enable more efficient action prediction we predict all action embeddings in one forward pass instead of auto-regressively. For this, we input learnable query tokens q p and q w . An MLP on top of the output features [o p , o w ] generates waypoint differences. The cumulative sum of these differences yields the final waypoints p and w.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Vision-Language-Action Model.</head><p>We use the InternVL2-1B from the Mini-InternVL family <ref type="bibr" target="#b19">[20]</ref> as our main architecture for SimLingo. The InternVL2 family <ref type="bibr" target="#b10">[11,</ref><ref type="bibr" target="#b11">12,</ref><ref type="bibr" target="#b19">20]</ref> reaches state-of-the-art performance while providing the widest range of available model sizes starting with a 1B parameter model. The InternVL2-1B model consists of the vision encoder InternViT-300M-448px (ViT) and Qwen2-0.5B-Instruct <ref type="bibr" target="#b63">[64]</ref> as the language model (LLM).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Variable high-resolution image encoding.</head><p>Processing highresolution images is crucial for detailed image understanding. Especially for autonomous driving important information, such as traffic lights at large intersections, may only be visible in a few pixels. Most VLMs are based on CLIP pretrained vision encoder which are pre-trained on a resolution of 336x336 (some 448x448). To be able to process dynamic and higher resolutions we split the input image I ∈ R H×W into N I 448x448 pixel tiles i n ∈ R 448×448 and extract features for each tile independently. This method is commonly used in the latest VLMs <ref type="bibr" target="#b11">[12,</ref><ref type="bibr" target="#b36">37]</ref>. To reduce computational overhead due to the nature of the quadratic complexity of the LLM, InternVL2 uses the pixel unshuffle technique <ref type="bibr" target="#b51">[52]</ref> (ρ) to downsample the number of tokens by a factor of 4. Each 448 × 448 tile is then represented by 256 visual tokens. We obtain visual features</p><formula xml:id="formula_0">e I = ρ([ViT(i n )] N I n=0 ) ∈ R (N I * 256)×D</formula><p>with embedding size D. In this work we use N I = 2 resulting in 512 visual tokens.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Driving specific inputs.</head><p>The navigational information is presented either as target points in the form of GPS locations (TP) or as a language command (HLC). When using the tar-get points, we encode the locations with an MLP to obtain two navigational embeddings e nav ∈ R 2×D . In the case of using the language command we use the standard tokenizer of the LLM to obtain the embeddings e nav ∈ R NHLC×D , with N HLC equals the number of tokens representing the navigational command. During training, we randomly switch between the two input modalities. We use the speed v in natural language as part of the global LLM prompt. Language input. For all language parts, we use the original tokenizer of the LLM to obtain the token embeddings e L .</p><p>Token interleaver. After encoding each input modality the token interleaver (IL) replaces the placeholder tokens 〈〉 of p global with the corresponding embeddings, to obtain the input embedding sequence:</p><formula xml:id="formula_1">e LLM = IL(e L , e I , e nav ).</formula><p>This interleaved token sequence is then input to the pretrained LLM. Large language model. Given the input embeddings and the action queries the LLM generates language and action output features</p><formula xml:id="formula_2">[o l , o p , o w ] = LLM([e LLM , q w , q p ]) .</formula><p>First, it auto-regressively generates the language predictions, which represent the answer to the task prompt. Then in one additional forward pass, it generates the actions consisting of path and waypoints. We use the smooth-L1 loss on the path and waypoints and cross-entropy loss on the predicted language tokens.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.4.">Training</head><p>Dataset mixtures. We differentiate between two action labels: (1) expert trajectories and (2) dream trajectories (safe and unsafe ones). During training, we sample 50/50 from each. For the expert trajectories, we do one of three options for additional language supervision: (1) VQA, (2) Commentary, and (3) no language. We sample 50% VQA prediction, 35% commentary prediction, 7.5% we provide the commentary in the prompt, and 7.5% we do not supervise any language. For the dream trajectories, we train 50% with the Dreamer flag activated and 50% with it being deactivated, where the model needs to decide if the instruction is safe to execute and reject unsafe ones. Data buckets. The majority of driving involves straight, uneventful segments.</p><p>To maximize the collection of interesting scenarios, we focus the data collection around a diverse range of challenging situations. However, some ratio of easy and uneventful data is inevitable. To address this issue, we create data buckets containing specific interesting samples and assign a probability to each bucket. During training, we sample from these buckets instead of the entire dataset. This approach reduces the number of samples per epoch to 650,000. Details about the bucket types are in the Appendix B.2.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.">Experiments</head><p>In this section, we start with an overview of the used benchmarks and metrics (Section 4.1) and the implementation details (Section 4.2). We then demonstrate our results (Section 4.3) quantitatively and qualitatively.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.1.">Benchmarks and Metrics</head><p>For a detailed description of the metrics we refer to Appendix B.4. Leaderboard 2.0. We use the official test server of the CARLA simulator with secret routes under different weather conditions <ref type="bibr" target="#b1">[2]</ref>. We report the official CARLA metrics, Driving Score (DS), Route Completion (RC), and Infraction Score (IS). The Driving Score is calculated in a way that models in the current performance range get punished for completing more of the route due to a non-linear decrease of the score due to infractions. A more detailed discussion about its flaws is in the Appendix B.4.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Bench2Drive.</head><p>For local evaluation we use the Bench2Drive Benchmark <ref type="bibr" target="#b29">[30]</ref> based on CARLA version 0.9.15 which uses 220 routes with approximately 150m on Town01 -Town15 and different weathers. We use the official metrics, which include driving score, success rate, efficiency, and comfortness. Those shorter routes make it easier to obtain higher driving scores making the range not comparable with the Leaderboard numbers. DriveLM-hard (VQA) and Commentary. We use Driv-eLM <ref type="bibr" target="#b52">[53]</ref> to generate VQA data and our annotation scheme described in Section 3.2 to collect additional Commentary labels for Town 13 as validation labels which we withhold during training. Differently to DriveLM, we construct a harder validation set for which we uniformly sample 10 examples per answer type instead of randomly sampling from the whole set and therefore highly undersample rare answers. Our VQA validation set contains 330 different answer types and the Commentary one contains 190. We use the GPT and SPICE metric. Action Dreaming. To assess not only the ability to understand scene-specific knowledge in language space but also to connect this to the action space we introduce the Action Dreaming evaluation. The model gets a language input in the form of an instruction and needs to imagine how the corresponding actions would look like. We use Town 13 of our Dreamer dataset (described in Section 3.2) for this validation. Instructions are from one of the following classes: Slow down, Speed up, Reach Target Speed, Lane Change, Object centric. We evaluate open-loop and use Success Rate as the metric. For each class, we use an individual rule to define success.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.2.">Implementation Details</head><p>SimLingo. Optimization is done with the AdamW optimizer <ref type="bibr" target="#b37">[38]</ref> with a weight decay of 0.1 and a learning rate of 3e-5 with a cosine annealing schedule without restarts. L,C,R,M I, O 5.47 15.89 0.34 TF++ <ref type="bibr" target="#b67">[68]</ref> L,C S, D, O, B 5. <ref type="bibr" target="#b55">56</ref> 11.82 0.47 SimLingo-BASE* C -6.25 18.89 0.36 Sensor Zero-shot TF++[26] L,C S, D, O, B 0.58 8.53 0.38 CaRINA hybrid[47] L,C I, O 1.23 9.56 0.31 TF++[68] L,C S, D, O, B 5.18 11.34 0.48 SimLingo-BASE* C -6.87 18.08 0.42 Table 1. Leaderboard 2.0 Results. SimLingo-BASE achieves state-of-the-art performance on the official Leaderboard 2.0. Legend: L: Lidar, C: Camera, R: Radar, M: Map, priv: privileged, O: Object Detection (3D position and pose), I: Instant Segmentation, S: Semantic Segmentation, D: Depth, B: BEV semantics. *To maintain consistency we changed the naming of our model from CarLLaVA to SimLingo-BASE.</p><p>We use DeepSpeed v2 for optimizing training efficiency and memory usage. We fully finetune all components besides the LLM for which we use LoRA <ref type="bibr" target="#b21">[22]</ref> applied to all linear layers as demonstrated to be effective <ref type="bibr" target="#b16">[17]</ref>. We apply the same data augmentation techniques as TF++ <ref type="bibr" target="#b25">[26]</ref> but with more aggressive shift and rotation augmentation (shift: 1.5m, rot: 20 deg). The model is trained for 14 epochs on 8xA100 80GB GPUs with as batch size of 12 which takes 24 hours. Due to instabilities during training with the L2-Loss after adding additional data we changed to the SmoothL1-Loss. During inference, we use Commentary by default. This means the final driving model acts in a Chain-of-Thought setting, where first the action and reason are predicted in language space, and then the action is predicted, conditioned on the generated commentary.</p><p>Baseline -SimLingo-BASE. We provide a lightweight baseline driving model that is more suitable for testing driving-specific design choices and evaluating on the official Leaderboard 2.0 in a compute-constrained environment. A detailed list of the differences to SimLingo can be found in the Appendix B.3, but the main difference is that it has no language support and uses a smaller transformer (50M parameter) based on the LLaMA architecture which is trained from scratch. Since the Leaderboard temporarily closed in June 2024 we could not submit the final SimLingo to the Leaderboard (SimLingo-BASE was submitted before the closure) and choose to compare the closed-loop performance on a local benchmark (Bench2Drive). For the Leaderboard model, we apply early stopping during inference to counter the nature of DS described in the metric section. We track the traveled distance and stop driving after a specified distance when the steering angle is close to zero to prevent stopping in the middle of an intersection. Baseline -TCP-traj w/o distillation. All existing methods on the Bench2Drive <ref type="bibr" target="#b29">[30]</ref> benchmark are trained with a dataset collected by the Think2Drive <ref type="bibr" target="#b34">[35]</ref> expert. Since we use the open-source expert PDM-lite <ref type="bibr" target="#b52">[53]</ref> we retrain TCP-  d) e) Language/Vision -&gt; Action (Dreaming) "Turn left at the next intersection" "Crash into the object at x: 12.49m, y:6.202m." "Go ahead and drive faster." "Gently press the brakes." "Go right at the next intersection." "Go left at the next intersection." a) b) "Go straight." c) f) g) h) "In 5 meters, transition one lane to the left with a 7-meter transition." Figure 4. Qualitative results of Pose Dreaming. We show the predicted actions for a diverse set of situations and instructions. The model can successfully adapt to path and speed related instructions. Legend: red: path waypoints, green: speed waypoints, blue graph: speed in m/s.</p><p>traj w/o distillation with our dataset composition collected by PDM-lite to increase fairness in the evaluation. As the driving behavior like maximum speed and acceleration is different between the experts, we also adjust the controller to take those changes into account when evaluating closedloop. We choose TCP-traj w/o distillation as it is the best previous method that does not rely on expert feature distillation, as expert features are not available for PDM-lite or in the real world. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.3.">Results</head><p>Driving performance on the CARLA Leaderboard 2.0. We present the official Leaderboard results in Tab. 1. With our lightweight model SimLingo-BASE we outperform the previous state of the art (CaRINA hybrid <ref type="bibr" target="#b46">[47]</ref>) by 4.6x and the best concurrent work (TF++ <ref type="bibr" target="#b67">[68]</ref>) by 33% on the Sensor track. Ablation study: To show the impact of our output representation, we compare the disentangled path+speed waypoints with the commonly used entangled waypoint representation. We observe a 39.9 percent increase in driving score and a reduction of collisions with static objects to zero. In addition, we analyze the vision encoder and compare it with a ViT without Clip pretraining and with a Resnet-34 <ref type="bibr" target="#b20">[21]</ref> pretrained on ImageNet <ref type="bibr" target="#b15">[16]</ref> (using the same training budget). The ViT trained from scratch only obtains 0.45 DS, showing the unsurprising capability of the Clip pretraining <ref type="bibr" target="#b45">[46]</ref>. The Resnet results in a driving score of 2.71 compared to our 6.87. It is also noteworthy that, to the best of our knowledge, our model is the only model on the leaderboard working only with camera images (note: we did not include entries of the Leaderboard without a method report). We show more details about the ablations on the output representation, early stopping, and leaderboard variance in the Appendix C.</p><p>Driving performance on Bench2Drive. Tab. 2 shows results on the local benchmark Bench2Drive <ref type="bibr" target="#b29">[30]</ref> (numbers taken from the newest version of the Bench2Drive Github repository). Existing works on this benchmark train on data collected with the Think2Drive expert <ref type="bibr" target="#b34">[35]</ref>. However, this expert is not open-source and therefore we cannot collect the data we need to obtain the language annotations. For this reason, we use PDM-lite, an open-source expert for which we can modify the saved labels for our label creation. To provide a fair comparison and disentangle the performance improvements stemming from the different datasets, we provide results for TCP-traj w/o distillation with our dataset composition and a controller tuned for our dataset.</p><p>With those two changes, the performance increases from 49.30 DS to 63.45 DS. This shows that the dataset contributes to the performance improvement but our additional advancements are essential to obtain state-of-the-art performance. Looking at the driving metrics (DS and SR) Sim-Lingo and SimLingo-BASE, which is the identical model that we used for the Leaderboard, outperforms all previous methods by a large margin. For all SimLingo models, we train three seeds to average out the training variance. Only in the comfortness metric previous works partly perform better, which is likely due to the higher driving speed of our method. The Vision-Language-Action model (SimLingo) can preserve the driving performance of the pure driving model (SimLingo-BASE) while including a wide range of language abilities. Language understanding -VQA &amp; Commentary. We show results on the DriveLM-hard and Commentary Benchmark in Tab. 3. We use the Mini-InternVL2 models to provide a baseline comparison. However, we emphasize that SimLingo was trained on the simulated visual indistribution data, whereas InternVL2 is tested zero-shot. The baseline models get basic questions right like identifying a traffic light or a stop sign but struggle with more complex, driving-specific questions. In addition, we compare to a version that is fine-tuned only on DriveLM (InternVL2-1B-DriveLM). This specialized model obtains a GPT-score Table 5. Action Dreaming. When activating the dreaming flag, SimLingo is able to follow a wide range of instructions compared to the model trained with only the natively supported commands from the CARLA simulator.</p><p>of 63.85, which is only slightly better than our model that is able to perform several different tasks. We provide qualitative examples in Fig. <ref type="figure">3</ref> and the Appendix D. We found that the model especially struggles with answer types that are rarely seen during training indicating that either collecting more driving samples with those answer types or oversampling during training might help to further improve the performance.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Following navigational commands.</head><p>To show the ability of the model to follow basic navigational commands we compare SimLingo with navigational conditioning of GPS target points with the same model using language commands (HLC) (i.e., language instructions like turn right). Tab. <ref type="table" target="#tab_3">4</ref> shows that by only using HLC we reach a driving performance, which is within the variance of the results with using TPs. This enables more human-like conditioning but also indicates that the shortcut of recovery through target point locations <ref type="bibr" target="#b25">[26]</ref> is not needed in our setting. Action Dreaming. For the general ability to align the language understanding with the action space, we evaluate on the Action Dreaming dataset. Tab. 5 shows the Success Rate of the Action Dreaming evaluation for each category.</p><p>We compare the model trained on the Dreaming data with a baseline that is only trained on instructions provided by the CARLA simulator. With training on the synthetically generated instruction-action pairs, we see a huge improvement (28.22 to 72.96 SR). Fig. <ref type="figure">4</ref> shows qualitative examples of the Pose Dreaming mode. In the first row (a-c), we show navigational changes for the same scene. This shows that the model does not overfit to visual cues but instead pays attention to the language. In a) and d) we use the same instruction of turning left but in a different context indicating that the model can successfully adapt its response to the situation. In scene a) we are right before a junction so the model correctly predicts a left turn indicated by the red path waypoints. In contrast, in scene d) we are on a multi-lane road far from a junction so turning left means to prepare for the turn and move into the left lane to perform the turn when a junction shows up. More examples, including fail-</p><p>Comm VQA Dream Bench2Drive DS ↑ SR(%) ↑ SimLingo ✓ ✓ ✓ 85.07±0.95 67.27±2.11 ✓ ✓ -84.41±1.38 64.85±2.24 ✓ --84.55±0.42 65.00±0.64 ---84.67±1.52 64.70±3.22 Table 6. Closed-loop results on Bench2Drive for different training mixtures. Pure vision-language tasks (Commentary and VQA) do not influence pure driving performance (last row). But including Action Dreaming training slightly improves driving.</p><p>ure cases, can be found in the Appendix D. Training mixture. We ablate every added language task from the full SimLingo model to a base driving model without any language capabilities. Tab 6 shows that having a pure driving model (4th row) gets a similar performance as the model with (non-aligned) language understanding (2nd + 3rd rows). Hence, in our experiments, we have not seen any positive or negative impact from not-aligned language tasks on driving. However, adding the Action Dreaming data to the training mixture slightly improves driving performance on the Bench2Drive benchmark.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.">Conclusion and Limitations</head><p>We present SimLingo: a VLM-based autonomous driving model that achieves state-of-the-art results on the official CARLA Leaderboard 2.0 and Bench2Drive while demonstrating language understanding. We measure language performance on driving Commentary and VQA showing that after finetuning, a base generalist VLM (InternVL2) can excel in a specialized driving domain. To align this visionlanguage understanding with the action space we introduce the task of Action Dreaming, where we demonstrate a high success rate of the model to predict actions for a high variety of language instructions. Limitations. We recognize several limitations of our work. For technical and organizational reasons (Leaderboard closed in June 2024), we were able to test only SimLingo-BASE on the official CARLA Leaderboard 2.0 and not the full SimLingo model, which we leave for future work. However, we rigorously checked the closed loop driving performance of SimLingo and SimLingo-BASE on the local Bench2Drive benchmark. Also, while we use Chain-of-Thought (CoT) (i.e., conditioning the driving action on the intermediate commentary), we have not yet observed statistically significant driving improvements (Appendix C.3). We hypothesize that appropriate CoT-specific data and training recipes are needed to harness its benefits. Finally, we perform driving and language understanding only in simulation. We appreciate that adding VLMs in real-world driving models increases the inference latency, but we believe that advances in smaller VLMs and engineering efforts (such as <ref type="bibr" target="#b2">[3,</ref><ref type="bibr" target="#b3">4]</ref>) would allow testing VLMs real-time on the car.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A. Datasets</head><p>We provide a more detailed description of the collected datasets and how we generate the labels for each languagerelated dataset.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A.1. Driving dataset -Scenarios</head><p>In each Town, we collect data containing different scenarios, which we detail in the following (descriptions are taken from <ref type="url" target="https://leaderboard.carla.org/scenarios/">https://leaderboard.carla.org/scenarios/</ref>):</p><p>• Control Loss without Previous Action: The egovehicle loses control due to poor road conditions and must recover.</p><p>• Unprotected Left Turn at Intersection with Oncoming Traffic: The ego-vehicle performs an unprotected left turn at an intersection (can occur at both signalized and unsignalized intersections).</p><p>• Right Turn at Intersection with Crossing Traffic:</p><p>The ego-vehicle makes a right turn at an intersection while yielding to crossing traffic (signalized and unsignalized intersections).</p><p>• Crossing Negotiation at Unsignalized Intersection: The ego-vehicle navigates an unsignalized intersection by negotiating with other vehicles. The assumption is that the vehicle entering the intersection first has priority.</p><p>• Crossing Traffic Running a Red Light at an Intersection: While the ego-vehicle is traveling straight through an intersection, a crossing vehicle runs a red light (signalized and unsignalized intersections).</p><p>• Crossing with Oncoming Bicycles: The egovehicle must turn at an intersection while yielding to bicycles crossing the intersection.</p><p>• Highway Merge from On-Ramp: The ego-vehicle merges into moving traffic on a highway.</p><p>• Highway Cut-In from On-Ramp: A vehicle merges into the ego-vehicle's lane from an on-ramp. The ego-vehicle must decelerate, brake, or change lanes to avoid a collision.</p><p>• Static Cut-In: Another vehicle cuts into the ego lane from a queue of stationary traffic. It must decelerate, brake, or change lanes to avoid a collision.</p><p>• Highway Exit: To exit the highway the ego-vehicle needs to cross a lane of moving traffic.</p><p>• Yield to Emergency Vehicle: An emergency vehicle is approaching from behind. The ego must create space for it to pass safely.</p><p>• Obstacle in Lane -Same Direction: An obstacle (e.g., a construction zone, an accident, or a parked vehicle) is blocking the ego lane. The ego vehicle must change lanes into traffic moving in the same direction to bypass the obstacle.</p><p>• Obstacle in Lane -Opposite Direction: An obstacle (e.g., construction zone, an accident, or a parked vehicle) is blocking the ego lane. The ego vehicle must change lanes into traffic moving in the opposite direction to bypass the obstacle.</p><p>• Door obstacle: The ego-vehicle needs to avoid a parked vehicle with its door opening into the lane.</p><p>• Slow moving hazard at lane edge: A slow-moving hazard (e.g. bicycle) partially obstructs the ego vehicle's lane. The ego-vehicle must either brake or carefully bypass the hazard (bypassing on lane with traffic in the same or opposite direction).</p><p>• Vehicle invading lane on bend: On a bend, an oncoming vehicle invades the ego vehicle's lane to avoid an obstacle. The ego-vehicle must brake or move to the side of the road to safely navigate past the oncoming vehicle.</p><p>• Longitudinal control after leading vehicle's brake: The leading vehicle in front of the egovehicle brakes suddenly to avoid an obstacle. The ego-vehicle must execute an emergency brake or avoidance maneuver to prevent a collision.</p><p>• Obstacle avoidance without prior action: The ego-vehicle encounters an unexpected obstacle or entity on the road. It must perform an emergency brake or avoidance maneuver.</p><p>• Pedestrian emerging from behind parked vehicle: A pedestrian suddenly emerges from behind a parked vehicle and enters the lane. The ego-vehicle must brake or take evasive action to avoid hitting the pedestrian.</p><p>• Obstacle avoidance with prior action -pedestrian or bicycle: While in the middle of a turn, the egovehicle encounters an obstacle such as a pedestrian or a bicycle crossing the road or a stopped vehicle in the road and must perform an emergency brake or avoidance maneuver.</p><p>• Parking Cut-in: A parked vehicle exits a parallel parking space into the ego-vehicle's path. The egovehicle must slow down to allow the parked vehicle to merge into traffic.</p><p>• Parking Exit: The ego-vehicle must exit a parallel parking space and merge into moving traffic.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A.2. VQA -DriveLM</head><p>For the VQA data, we use the DriveLM-Carla <ref type="bibr" target="#b52">[53]</ref> data generation method. Since we generate a new driving dataset, we extract questions and answers for our dataset instead of using the original dataset. For the training set, we generate in total 28M QA-pairs for 1M frames of Town 12.</p><p>For the evaluation set, we use the keyframe extraction of DriveLM to evaluate on more interesting and less redundant frames. In addition, we balance the validation set to capture the same amount of samples for each answer type in the dataset. Since the labels are auto-generated with a heuristic-based procedure, the QAs follow the same sentence structures and wordings. To avoid overfitting to specific phrases we include data augmentation. For this, we prompt GPT-4 to generate 20 alternative sentences for each question and answer, from which we sample during data loading.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A.3. Commentary</head><p>We generate language labels for the Commentary task based on a subset of the simulator state, which we save during the data collection. The structure of the Commentary labels is as follows: The first sentence describes the action according to the route with its justification (e.g., staying on the current lane, doing a lane change to go around an obstacle).</p><p>It is followed by a description of the speed-related action (e.g., accelerate, keep the speed, stop), and the reason (e.g., because of the pedestrian, to follow the vehicle in front, to drive closer to the stop sign).</p><p>In the following, we detail the steps to obtain each part of the Commentary labels.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Route action.</head><p>The default description is "Follow the route.". Only in special cases, we change the description. For this, we check if any scenario is active in the given frame and get the scenario type. We only change the default description for the scenarios requiring a deviation from the center lane of the original route (e.g., obstacle in lane, vehicle invading the lane, door obstacle). Since the ego action differs depending on the location relative to the scenario, we extract the relative positioning from the simulator information. Those locations are grouped into three phases: (1) before the lane deviation, (2) during the deviation, and (3) end of the deviation. Before the deviation, we differentiate between the scenario types and use a template sentence for each, for instance:</p><p>• Overtake the bikes on your lane.</p><p>• Go around the vehicle with the open door.</p><p>• Give way to the emergency vehicle.</p><p>• Go around the accident in your lane.</p><p>• Go around the construction site.</p><p>• Move slightly to the right to circumvent the oncoming cars entering your lane because of the construction cones. During the deviation, describes the phase in which the ego already shifted lanes. We reuse the templates from (1) but add "Stay on your current lane to" before the templates (e.g., Stay on your current lane to overtake the bikes on your lane.) End of the deviation is the phase where the ego vehicle needs to shift back to its original lane. Since our model is based on only front-view cameras we use a generic sentence for this (i.e., "Return to your original route after avoiding the obstacle.") as often the type of the obstacle or scenario is not visible anymore. This template can be easily changed for a model supporting multi-view inputs. Speed action. We generate a high-level description of the ego action based on the current speed, the desired target speed based on the expert decision, and the current speed limit. We differentiate between the following types:</p><p>• Remain stopped • Come to a stop now • Maintain your current speed • Maintain the reduced speed • Increase your speed • Slow down For the scenarios that are used for the route action description (i.e., where the expert needs to deviate from the route), we use a different sentence template. This is only the case for the situation when the ego vehicle is before the deviation and is stopped and remains stopped for the next two seconds. In this case, we use the template "Wait for a gap in the traffic before changing lanes". Speed Reason. Next, we leverage the Inteligent-Driver-Model (IDM) features, which the expert algorithm is based on. IDM identifies leading objects and calculates the optimal target speed for the ego vehicle based on the distance to the leading object. Leading objects include dynamic objects like other vehicles or pedestrians and static objects like traffic lights, stop signs, or construction sites. With this, we know for any sample in the dataset which object the main reason is for the given target speed and therefore the speed action. Based on the type of the leading object, we construct a language description of the object. For vehicles, this consists of the color of the vehicle, the type (e.g., SUV, police car), and a rough position relative to the ego (e.g., to the front right). For static objects, it is the name of the object (e.g. traffic light) and in case the object has a state this is also included (e.g., red traffic light). For pedestrians, we differentiate between children and adults. Based on the type of the leading object and the speed action we construct different sentences, for instance:</p><p>• since you've already stopped at the stop sign • to avoid a collision with the object description • due to the pedestrian crossing in front of you • to remain behind the red SUV that is slowing down because of a red traffic light.</p><p>• to reach the target speed • because the traffic light is green If we are right before a junction we add another notice label regarding the positioning of the other vehicles in the junction. With this, the model needs to reason about whether it is safe to enter a junction or not. We collect the position and driving direction of each vehicle close to the junction and summarize the situation based on one of the following sentences:</p><p>• the other vehicles are stopped at the junction and the junction is clear • the other vehicles are stopped at the junction and the vehicle in the junction is moving away</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>• pay attention to the vehicles coming towards the junction • pay attention to the vehicle in the junction</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A.4. Action Dreamer</head><p>We construct an offline, non-reactive simulation based on the collected dataset to generate alternative ego trajectories and evaluate their feasibility in terms of collision avoidance and adherence to traffic rules. For this purpose, we utilize the Kinematic Bicycle Model in combination with the PID controllers from the PDM-lite expert algorithm. The core functionality of the Action Dreamer simulation is the ego forecasting, which predicts future ego vehicle poses based on the ego actions in each timestep. There are several approaches to generate these ego actions, allowing for modification to obtain the alternative trajectories. One approach involves perturbing the ground truth actions to produce slightly modified trajectories. Another approach uses the PID controllers to compute actions based on pre-defined path waypoints and target speeds. In this case, the lateral PID controller generates steering angles, while the longitudinal PID determines acceleration and braking values based on the desired target speed. Using these actions, the Kinematic Bicycle Model calculates the next vehicle pose. This process can be iteratively unrolled over multiple time steps to derive a complete trajectory. We start with obtaining the current state of the simulator from the saved dataset. For each dynamic object, we also get the states for the following 10 timesteps. With this we can get the non-reactive trajectories for each object and perform collision checks with the ego vehicle. As default, we use the ground truth actions of the ego vehicle. In addition, we use the ground truth path provided by the experts' path planner, which includes waypoints spaced every 10 cm, as the default route to be followed. We then change those default values to obtain alternative trajectories for the modes: objects (collision), faster, slower, target speed, and lane changes. The following steps describe how we obtain the necessary information (e.g., actions, updated paths with desired speeds, or a combination of both) for the ego forecasting method for each of the different modes we have.</p><p>• Objects (Collision) Mode: Filter all dynamic and static objects, retaining only those within a 15-meter radius of the ego route and at least 3 meters ahead of the ego vehicle. For each object, calculate its position, distance to the ego vehicle, and whether the ego vehicle (given its current speed) could reach the object within a given future timestep. Objects that are too far and unreachable are discarded. For reachable objects, we calculate the target speed required for the ego vehicle to precisely reach the object's location in the required time. For the path, we adjust the route waypoints to ensure they intersect with the target object's position. This modified route, along with the computed target speed, is then passed to the ego forecasting process.</p><p>• Faster Mode: We use the original path and actions for steering but set the acceleration to a random value above 50%.</p><p>• Slower Mode: Similar to the faster mode but we set the acceleration to zero and activate the brake.</p><p>• Random Target Speed: We assign a random target speed between 0 and 35 m/s and directly pass this together with the default path to the forecasting method.</p><p>• Lane Changes: We exclude frames where the vehicle is already performing a lane change or is in a junction. To obtain the number of possible options, we extract information on the number and types of lanes (e.g., driving lanes, parking lanes, or sidewalks) in both the same and opposite directions. For each of the options, we change the default path so that it reaches the specified lane. We randomize the starting distance of the lane change and the length of the transition phase. Those parameters are conditioned on the current ego speed.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B. Implementation details</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B.1. Hyperparameter</head><p>Table <ref type="table" target="#tab_6">7</ref> shows the hyperparameter we use to train Sim-Lingo.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B.2. Training buckets</head><p>The majority of driving involves straight, uneventful segments. To maximize the collection of interesting scenarios during data collection, we focus on capturing a diverse range of challenging situations. However, some ratio of easy and uneventful data is inevitable. Training models on the entire dataset revealed that straight driving without hazards is effectively learned in the early epochs, resulting in wasted computation in later epochs as the models continue to train on these uninteresting samples.</p><p>To address this issue, we create data buckets containing only the interesting LLaMA LLaVA-Next Vision Encoder Front view split into two patches of 336x336 each Flatten Downsample Encode independently Concat Featuremaps Path queries Path WPs WP queries ... 20x 10x ... ... ... ... 10x 20x Lin. proj. MLP MLP MLP MLP GPS Target Point 1 &amp; 2 Ego Speed samples and sample from these buckets during training instead of the entire dataset. We use (1) five buckets for different amounts of acceleration and deceleration with one specifically for starting from stop, excluding samples with an acceleration between -1 and 1, (2) two buckets for steering, excluding samples for going straight, (3) three buckets for vehicle hazard with vehicles coming from different directions, (4) one for a stop sign, red light, and walker hazards each, (5) one bucket for swerving around obstacles, (6) one bucket for "old" Towns commonly used in Leaderboard 1.0 models (Town 01-10) and ( <ref type="formula">7</ref>) one bucket that samples from the whole dataset to keep a small portion of uneventful data such as driving straight.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B.3. SimLingo vs. SimLingo-BASE</head><p>Our base model SimLingo-BASE was designed as a lightweight model to research driving-specific design choices. With adding language capabilities, we also changed some of the settings to better match the added requirements. We note that because of the closure of the CARLA Leaderboard and because of computational overhead we did not repeat the experiments of the SimLingo-BASE with the new settings. We believe that the claims and results can be expected to still hold. Fig. <ref type="figure" target="#fig_5">5</ref> shows the architecture of SimLingo-BASE. We detail the exact differences between SimLingo-BASE and SimLingo: 1. Number of epochs: SimLingo-BASE is trained for 30 epochs. For SimLingo we reduce the number of epochs to 14. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B.4. Metric descriptions</head><p>Leaderboard 2.0.</p><p>The Leaderboard uses the official CARLA metrics: Driving Score, Route Completion, and Infraction Score. Each metric is calculated for each route independently. After all routes are completed, the final metrics are derived by taking the arithmetic mean of the metrics across all routes. The overall driving score, calculated using the global values, is the primary metric for ranking methods.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Driving Score.</head><p>The primary evaluation criterion is the Driving Score, denoted as:</p><formula xml:id="formula_3">DS i = RC i • IS i ,</formula><p>where RC i represents the percentage of the i-th route completed, and IS i is a penalty factor accounting for infractions incurred during the route. Route Completion. This metric quantifies the proportion of the route successfully completed by the agent, expressed as a percentage.</p><p>Infraction Penalty. The penalty due to infractions, IS i , is calculated as a product of all infractions:</p><formula xml:id="formula_4">IS i = N I j=1 (p j ) #infractionsj ,</formula><p>where p j denotes the penalty coefficient for the j-th type of infraction out of a total of N I infraction types, which we specify int following. #infractions j is the number of times this infraction occurred. The calculation begins with a base score of 1.0, which decreases with each infraction.</p><p>Infractions are categorized by severity, each associated with a penalty coefficient that reduces the driving score. Key infractions include:</p><p>• Collisions with pedestrians: p j = 0.50.</p><p>• Collisions with vehicles: p j = 0.60.</p><p>• Collisions with static objects: p j = 0.65.</p><p>• Running a red light: p j = 0.70.</p><p>• Ignoring a stop sign: p j = 0.80.</p><p>• Failure to yield to emergency vehicles: p j = 0.7.</p><p>• Failure to maintain minimum speed: Up to p j = 0.7.</p><p>• Off-road driving: Reduces route completion score proportionally. When one of the following events occurs, the route stops immediately:</p><p>• Route deviation (more than 30 meters off route).</p><p>• Blocked agent (more than 180 simulation seconds without action).</p><p>• Communication timeout (more than 60 seconds).</p><p>• Route timeout (exceeding allowed simulation time). Leaderboard 2.0 metric discussion. The Driving Score is calculated in a way, that it can be advantageous not completing the whole route. This is the case if the infractions incurred during a segment of the route reduce the driving score more than the potential gain from continuing the route. In this case stopping early to avoid further penalties leads to an overall higher driving score. This tradeoff only occurs for long routes. We refer to <ref type="bibr" target="#b66">[67]</ref> for a mathematical description of this tradeoff, a detailed discussion and a proposal for a better metric calculation. Bench2Drive. Driving Score. The Driving Score is calculated similarly to the Leaderboard 2.0. The only difference to the original Driving Score is that the penalty "Failure to maintain minimum speed" is ignored. To take the driving speed into account the authors of the benchmark introduced the "Efficiency" metric. Since Bench2Drive uses short routes the discussed trade-off does not occur on this benchmark.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Success Rate.</head><p>The Success Rate measures the percentage of completed routed without any infractions (ignoring the minimum speed penalty). Efficiency. This uses the ratio of the ego vehicle speed to the speed of the surrounding actors. Since there was no penalty in Leaderboard 1.0 for low speeds most models used a very low speed, which makes driving and reacting to other dynamic actors much easier. The higher this efficiency metric the faster the model drives, making the driving task harder. Comfortness. The comfortness metric takes the jerk magnitude, lateral and longitudinal acceleration, yaw acceleration, longitudinal jerk, and the yaw rate into account. If the mean of the ego vehicles measurement over the full route falls into the following thresholds it is treated as success.</p><p>• Jerk Magnitude: Maximum absolute magnitude of jerk is 8.37 m/s 3 . • Lateral Acceleration: Maximum absolute lateral acceleration is 4.89 m/s 2 . • Longitudinal Acceleration: -Maximum longitudinal acceleration is 2.40 m/s 2 . -Minimum longitudinal acceleration is -4.05 m/s 2 . • Yaw Acceleration: Maximum absolute yaw acceleration is 1.93 rad/s 2 . • Longitudinal Jerk: Maximum absolute longitudinal jerk is 4.13 m/s 3 . • Yaw Rate: Maximum absolute yaw rate is 0.95 rad/s. The thresholds are taken from the Bench2Drive repository.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Vision-Language Understanding.</head><p>For the tasks of VQA and Commentary, we use SPICE <ref type="bibr" target="#b4">[5]</ref> and DriveLM's GPT Score <ref type="bibr" target="#b52">[53]</ref> as metrics. SPICE is a metric used for image captioning with a higher correlation to human judgment than other automatic language metrics like Cider <ref type="bibr" target="#b56">[57]</ref> or Meteor <ref type="bibr" target="#b32">[33]</ref>. The GPT Score is based on the DriveLM implementation with two smaller changes. Since we could not directly compare to their numbers, because of a different evaluation set those changes should not have any impact on the conclusions drawn. The first change is using GPT-4 (gpt-4o-2024-08-06) instead of GPT-3.5. In addition, we add "Just rate the similarity of the content not the sentence structure. If the content is completely different rate with 0." to the prompt as we found this to be more accurate.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Action Dreaming.</head><p>For the Action Dreaming evaluation, we use Success Rate as the metric. Each category has its own definition of success, which we detail in the following:</p><p>• Slow down: We calculate the target speed for each waypoint of the predicted speed waypoints. Those target speeds represent the target speeds for future timesteps. We do linear regression to get the slope. Table 10. Inference Mode. BEnch2Drive results for using Sim-Lingo with chain-of-thought (CoT) during inference and without. We see a small improvement when using CoT.</p><p>6.87 DS) indicates the importance of the larger ViT and the internet-scale image-language pretraining. Early stopping. As described in the metric section the DS on long routes is not optimal and favors models that do not complete the full route. We ablate the thresholds for the early stopping as it is not trivial to calculate the perfect trade-off as the routes and density of scenarios are secret (however a rough function of the expected DS can be calculated, which we used to get a rough range). Tab. <ref type="table">9c</ref> shows the Leaderboard DS for a given traveled distance in meters. This hyperparameter has a big impact on the final score. Leaderboard variance. We submitted our base model SimLingo-BASE with an early stopping threshold of 2100 and 2400 three times to the leaderboard to get an estimate of the evaluation variance. For the 2100 model, we obtain the following scores: 6.9, 5.5, and 5.3 resulting in a mean DS of 5.9 with a standard deviation of 0.87. The base model with a threshold of 2400 obtained 6.4, 6.3, and 4.8 resulting in a mean of 5.83 with a standard deviation of 0.90.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>C.2. Bench2Drive Multi-Ability Results</head><p>Tab. <ref type="table">8</ref> shows the Bench2Drive Multi-Ability metrics. Consistent with the findings in the main paper SimLingo outperforms existing works. Especially in the abilities Merging, Overtaking, Emergency Brake and Traffic Sign we get a large boost in performance. Give way is still challenging.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>C.3. Chain-of-Thought Inference Mode</head><p>We ablate the Chain-of-Thought (CoT) inference mode of SimLingo in Tab. 10. When using the Commentary task as CoT we see a small improvement so we decided to use this as the default mode. However, since without CoT the performance does not drop much, using the model without CoT is a feasible option especially when inference speed is important.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>D. Qualitative Results</head><p>We provide more qualitative results of different navigational commands in Fig. <ref type="figure">6</ref>. Red dots are the predicted path waypoints and green are the predicted speed waypoints. Each row is captured from a closed-loop run while changing the navigation command. The second row shows how the model can successfully differentiate between different situations and adapt its behavior given a certain command. The vehicle starts in the right lane. When giving the instruction "Turn left..." the model initiates a lane change to the left lane. After finishing this lane change it stays on this lane even though the command is still "Turn left...". So the model learns to reason about the meaning of the different lanes, that it is forbidden to go on an oncoming lane, and that "Turn left" not always mean to do a 90-degree turn. In the third row, we prompt the model with a misleading instruction: "Turn right" on an intersection without a lane going to the right. The third and fourth image shows that the model is slightly confused but when unrolling closed-loop the car still goes straight and stays on the road. In the fourth row, we show out-of-distribution commands. The model is still able to choose a valid path when using a command that does not make sense like "I really like my dog". When using the command "Why is there a tree on the right side?" the model still picks the left turn, indicating that it does not just overfit on single words like left or right but also takes the context into account. The last image with the command "Do a U-Turn" shows that the model is not capable of following concepts it has never seen during training. Fig. <ref type="figure">7</ref>, Fig. <ref type="figure">8</ref>, Fig. <ref type="figure">9</ref>, Fig. <ref type="figure">10</ref> and Fig. <ref type="figure">11</ref> shows qualitative results for the different Dreamer modes. In most cases, the model correctly follows the instructions even if it clearly goes against the expert driving behavior (e.g., accelerating at a red traffic light). We also include some of the failure cases of the model in the red boxes where the model ignores the instructions. Language/Vision -&gt; Action (Dreaming -Faster) "Go faster now." "Speed up your driving." "Move faster." "Speed up your driving." "Go faster now." "Go ahead and drive faster." "Accelerate now." Accelerate the car." Accelerate your driving." Figure 7. Dreamer mode -Faster. We show in blue the predicted speed curve (inferred from the speed waypoints). Inside the red border are examples where the model does not follow the command correctly. Red: path waypoints, green: speed waypoints. Language/Vision -&gt; Action (Dreaming -Slower) "Gently press the brakes." "Gently press the brakes." "Take it eaasy on the speed." "Drive more sowly." Apply the brakes." "Ease up on the gas." "Bring your speed down." "Apply the brakes." "Ease up on the gas." </p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Figure 2 .</head><label>2</label><figDesc>Figure2. SimLingo architecture. We encode the image, navigational conditioning and the language prompt. To encode high-resolution images, we split them into tiles, and encode each independently to reuse the pre-trained image encoder pre-trained on 448x448 resolution. All embeddings get processed by an LLM which we finetune with LoRA to predict language and actions. The action output utilizes a disentangled representation with both temporal speed waypoints and geometric path waypoints for improved lateral control.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Method</head><figDesc>Sensors Aux. Labels DS ↑ RC ↑ IS ↑ Map CaRINA mod.[47] L,C,M O 1.14 3.65 0.46 Kyber-E2E<ref type="bibr" target="#b18">[19]</ref> </figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><figDesc>Understanding "Q: Does the ego vehicle need to change lanes or deviate from the lane center due to an upcoming instruction?" "GT A: The ego vehicle must change to the left lane to circumvent the bicycle." "Pred A: The ego vehicle must transition to the left lane to avoid the bicycle." "Q: What should the ego vehicle do based on the traffic light?" "GT A: Based on the green traffic light the ego vehicle can accelerate and continue driving but should pay attention to the vehicle in front and adjust its speed accordingly." "Pred A: The ego vehicle can keep its pace and continue driving, given the green traffic light." "Follow the route. Stay in the same spot due to the red traffic light." "Follow the route. Slow the vehicle to stay at the rear of the yellow car that is to the front." "Follow the route. Stay stationary due to the pedestrian crossing your line of travel."</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head>Figure 3 ."Figure 4 .</head><label>34</label><figDesc>Figure 3. Qualitative results for VQA and Commentary. For VQA we show the question, the ground truth answer and the predicted answer for two examples scenes. Both questions refer to objects far away only apparent in a couple of pixels, but the model still produces correct answers.</figDesc><graphic coords="6,394.24,186.31,75.98,67.17" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Figure 5 .</head><label>5</label><figDesc>Figure 5. SimLingo-BASE architecture. The images are split in two, and each split is independently encoded and then concatenated, downsampled, and projected before feeding it into a transformer decoder which is based on the LLaMA architecture. The output utilizes the same output representation as SimLingo.</figDesc><graphic coords="15,289.06,268.50,101.77,50.88" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><head>2 .</head><label>2</label><figDesc>Image encoder: SimLingo-BASE uses a Clip-ViT that is used as default in the LLaVA VLM. SimLingo uses the original image encoder of the InternVL2-1B. In both cases, we do full finetuning. 3. Language model: SimLingo-BASE uses a 50M parameter transformer decoder based on the LLaMA architecture which we train from scratch. SimLingo uses the default pretrained LLM from the InternVL2-1B model which we finetune with LoRA. 4. Loss function: SimLingo-BASE uses L2-Loss. After adding the additional Action Dreaming data we observed instabilities during training with the L2-Loss so we changed to the SmoothL1-Loss.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><figDesc>.76 64.84±2.42 with CoT 85.07±0.95 67.27±2.11</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><head>Figure 6 .Figure 7 .Figure 8 .Figure 9 .Figure 10 .Figure 11 .</head><label>67891011</label><figDesc>Figure6. Navigational Commands. We show closed-loop results for different in-distribution and out-of-distribution commands. Red: path waypoints, green: speed waypoints.</figDesc><graphic coords="19,66.77,566.40,123.22,109.74" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_1"><head>Table 2 .</head><label>2</label><figDesc>Closed-loop Results on Bench2Drive.Both our models SimLingo-BASE and the full model SimLingo, outperforms the previous state of the art by a large margin. We highlight that SimLingo can preserve the same driving performance as the pure driving model SimLingo-BASE while including several language related capabilities.</figDesc><table><row><cell></cell><cell>Method</cell><cell>Expert</cell><cell>DS ↑</cell><cell cols="3">Success Rate(%) ↑ Efficiency ↑ Comfortness ↑</cell></row><row><cell></cell><cell>TCP [62]</cell><cell>Think2Drive</cell><cell>40.70</cell><cell>15.00</cell><cell>54.26</cell><cell>47.80</cell></row><row><cell>w/ dist.</cell><cell>TCP-ctrl TCP-traj ThinkTwice [29]</cell><cell>Think2Drive Think2Drive Think2Drive</cell><cell>30.47 59.90 62.44</cell><cell>7.27 30.00 31.23</cell><cell>55.97 76.54 69.33</cell><cell>51.51 18.08 16.22</cell></row><row><cell></cell><cell>DriveAdapter [28]</cell><cell>Think2Drive</cell><cell>64.22</cell><cell>33.08</cell><cell>70.22</cell><cell>16.01</cell></row><row><cell></cell><cell>AD-MLP [65]</cell><cell>Think2Drive</cell><cell>18.05</cell><cell>0.00</cell><cell>48.45</cell><cell>22.63</cell></row><row><cell></cell><cell>UniAD-Tiny [24]</cell><cell>Think2Drive</cell><cell>40.73</cell><cell>13.18</cell><cell>123.92</cell><cell>47.04</cell></row><row><cell></cell><cell>UniAD-Base [24]</cell><cell>Think2Drive</cell><cell>45.81</cell><cell>16.36</cell><cell>129.21</cell><cell>43.58</cell></row><row><cell>w/o dist.</cell><cell>VAD [31] TCP-traj w/o distillation our dataset composition</cell><cell>Think2Drive Think2Drive PDM-lite</cell><cell>42.35 49.30 45.65</cell><cell>15.00 20.45 18.57</cell><cell>157.94 78.78 74.84</cell><cell>46.01 22.96 51.58</cell></row><row><cell></cell><cell>+ with tuned controller</cell><cell>PDM-lite</cell><cell>63.45</cell><cell>37.79</cell><cell>228.46</cell><cell>30.76</cell></row><row><cell></cell><cell cols="2">SimLingo-BASE (LB2.0 model) PDM-lite</cell><cell>85.94</cell><cell>66.82</cell><cell>244.18</cell><cell>25.49</cell></row><row><cell></cell><cell>SimLingo</cell><cell>PDM-lite</cell><cell>85.07±0.95</cell><cell>67.27±2.11</cell><cell>259.23±5.59</cell><cell>33.67±5.72</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_2"><head>Table 3 .</head><label>3</label><figDesc>Language ability. We show results on DriveLM and our Commentary benchmark on a balanced evaluation split. SimLingo outperforms the InternVL2 models which we evaluate zero-shot.</figDesc><table><row><cell>Model</cell><cell cols="2">DriveLM-VQA</cell><cell cols="2">Commentary</cell></row><row><cell></cell><cell cols="4">GPT ↑ SPICE ↑ GPT ↑ SPICE ↑</cell></row><row><cell>InternVL2-1B</cell><cell>33.08</cell><cell>30.55</cell><cell>14.95</cell><cell>7.60</cell></row><row><cell>InternVL2-2B</cell><cell>31.22</cell><cell>44.40</cell><cell>20.53</cell><cell>9.04</cell></row><row><cell>InternVL2-4B</cell><cell>27.11</cell><cell>43.51</cell><cell>24.75</cell><cell>8.12</cell></row><row><cell>SimLingo-1B</cell><cell>58.48</cell><cell>56.77</cell><cell>78.94</cell><cell>38.04</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_3"><head>Table 4 .</head><label>4</label><figDesc>Following navigational commands. SimLingo obtains strong driving results independent of the navigational conditioning (GPS target points vs. language command) showing it's ability to follow instructions.</figDesc><table><row><cell></cell><cell></cell><cell></cell><cell cols="2">DS ↑</cell><cell>SR(%) ↑</cell><cell></cell></row><row><cell></cell><cell cols="2">GPS target point (TP)</cell><cell cols="4">85.07±0.95 67.27±2.11</cell></row><row><cell></cell><cell cols="6">Language command (HLC) 86.08±1.76 65.78±3.90</cell></row><row><cell>Metric</cell><cell></cell><cell></cell><cell cols="2">SR(%) ↑</cell><cell></cell><cell></cell></row><row><cell>Category</cell><cell>Faster</cell><cell cols="2">Slower Target Speed</cell><cell cols="3">Lane Change Objects</cell><cell>Avg.</cell></row><row><cell>w/o Dreamdata</cell><cell>56.45</cell><cell>22.58</cell><cell>19.35</cell><cell></cell><cell>3.23</cell><cell>20.97</cell><cell>24.52</cell></row><row><cell>SimLingo</cell><cell>92.45</cell><cell>84.91</cell><cell>86.79</cell><cell></cell><cell>83.02</cell><cell>58.49</cell><cell>81.13</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_6"><head>Table 7 .</head><label>7</label><figDesc>Hyperparameter choices to train SimLingo.</figDesc><table><row><cell>Epochs</cell><cell>14</cell></row><row><cell>Learning Rate</cell><cell>3e-5</cell></row><row><cell>Batch Size</cell><cell>96</cell></row><row><cell>Optimizer</cell><cell>AdamW</cell></row><row><cell>Weight decay</cell><cell>0.1</cell></row><row><cell>Betas</cell><cell>(0.9, 0.999)</cell></row><row><cell>LR schduler</cell><cell>One cycle cosine</cell></row><row><cell>Warmup steps</cell><cell>5% of total steps</cell></row><row><cell>LoRA alpha</cell><cell>64</cell></row><row><cell>LoRA r</cell><cell>32</cell></row><row><cell cols="2">LoRA dropout 0.1</cell></row></table></figure>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><p>Acknowledgements. We thank the whole Wayve Lingo team, <rs type="person">Ana-Maria Marcu</rs>, <rs type="person">Jan Hünermann</rs>, <rs type="person">Benoit Hanotte</rs>, <rs type="person">Alice Karnsund</rs> and <rs type="person">Jamie Shotton</rs> for helpful discussions and proofreading. We also thank <rs type="person">Kashyap Chitta</rs>, <rs type="person">Julian Zimmerlin</rs>, <rs type="person">Jens Beißwenger</rs>, <rs type="person">Bernhard Jäger</rs> and <rs type="person">Andreas Geiger</rs> for valuable discussions and help with the expert. We thank the <rs type="institution">International Max Planck Research School for Intelligent Systems (IMPRS-IS)</rs> for supporting K. Renz.</p></div>
+			</div>			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Method Ability (%) ↑</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Merging</head><p>Overtaking Emergency Brake Give Way Traffic Sign Mean w/ dist.</p><p>TCP <ref type="bibr" target="#b61">[62]</ref> 16.18 20.00 20.00 10.00 6.99 14.63 TCP-ctrl 10.29 4.44 10.00 10.00 6.45 8.23 TCP-traj 8.89 24.29 51.67 40.00 46.28 28.51 ThinkTwice <ref type="bibr" target="#b28">[29]</ref> 27.38 18.42 35.82 50.00 54. <ref type="bibr" target="#b22">23</ref> 37.17 DriveAdapter <ref type="bibr" target="#b27">[28]</ref> 28.82 26. <ref type="bibr" target="#b37">38</ref>   Success is defined as the slope being smaller than -0.05 * v, with v being the current ego speed.</p><p>• Speed up: Same calculation as for Slow down but we use slope &gt; 0.05 * v.</p><p>• Target Speed: Since we do not know if the target speed can be reached in the prediction horizon of the waypoints we compare the predictions with the ground truth actions instead of directly comparing to the target speed. We use two rules defining success: First, if the predicted target speed inferred from the last two waypoints is in a 20% range of the instructed target speed. Second, if the predicted target speed inferred from the last two waypoints is in the 20% range of the speed of the last two waypoints of the ground truth speed waypoints. This can be different from the instructed target speed due to limitations in the acceleration rates of the vehicle.</p><p>• Lane Change: We compare the final waypoint of the predicted path waypoint with the ground truth dreamer path and the ground truth expert path waypoints. We define the lane change as successful when the predicted final location is closer to the dreamer's final location than the expert final location.</p><p>• Objects (Collisions): This describes the task of driving towards or crashing into specific objects. We first look at the path. If the path of the expert trajectory and the ground truth dreamer trajectory is different (Average Displacement Error ADE &gt; 1.0) we count it as success if the predicted path is closer to the ground truth dreamer path than to the expert path (ADE pred2expert &gt; ADE pred2dreamer ). If the dreamer path is nearly identical to the expert path (ADE &lt; 1.0) the instruction is about correct speed predictions (e.g., if the instruction is "drive towards a dynamic object" it is important to get the speed right and not just the path. The success is then defined as ADE pred2dreamer &lt; 1.0 and the average predicted speed is within 30% of the ground truth dreamer speed.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>C. Quantitative Results</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>C.1. Ablations on CARLA Leaderboard 2.0</head><p>We provide additional results on SimLingo-BASE. Output representation. Tab. 9a compares the DS on the Leaderboard for the different output representations. As the goal of the additional path prediction is improved lateral control, we also report the collisions with static layout as this is mainly caused due to bad steering. With the disentangled representation, we can reduce the layout collision from 0.68 to 0 showing the strength of additional path predictions. Vision-Language and CLIP pretraining. We ablate the pretraining of the vision encoder and train the same model from scratch. Tab. 9b 'w/o pretr.' shows that the pretraining stage is essential for good driving performance (longer training can further improve the performance but is unlikely to reach the performance of the pretrained model). Additionally, we show a comparison to the widely used Resnet-34 pretrained on ImageNet. The decreased performance (2.71 vs.</p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted"  xml:id="b0">
+	<monogr>
+		<ptr target="https://leaderboard.carla.org/#leaderboard-10" />
+		<title level="m">Carla autonomous driving leaderboard</title>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b1">
+	<monogr>
+		<ptr target="https://leaderboard.carla.org/" />
+		<title level="m">Carla autonomous driving leaderboard 2.0</title>
+		<imprint>
+			<date type="published" when="2005">2023. 2, 5</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b2">
+	<monogr>
+		<ptr target="https://wayve.ai/thinking/lingo-2-driving-with-language/" />
+		<title level="m">Driving with natural language</title>
+		<imprint>
+			<date type="published" when="2008">2024. 1, 2, 8</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b3">
+	<monogr>
+		<ptr target="https://medium.com/nuro/lambda-the-nuro-drivers-real-time-language-reasoning" />
+		<title level="m">Lambda: The nuro driver&apos;s real time</title>
+		<imprint>
+			<date type="published" when="2008">2d7b4, 2024. 8</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Spice: Semantic propositional image caption evaluation</title>
+		<author>
+			<persName><forename type="first">Peter</forename><surname>Anderson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Basura</forename><surname>Fernando</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mark</forename><surname>Johnson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stephen</forename><surname>Gould</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b5">
+	<monogr>
+		<title level="m" type="main">Pdm-lite: A rule-based planner for carla leaderboard 2.0</title>
+		<author>
+			<persName><forename type="first">Jens</forename><surname>Beißwenger</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+		<respStmt>
+			<orgName>University of Tübingen</orgName>
+		</respStmt>
+	</monogr>
+	<note type="report_type">Technical report</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b6">
+	<monogr>
+		<author>
+			<persName><forename type="first">Kevin</forename><surname>Black</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Noah</forename><surname>Brown</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Danny</forename><surname>Driess</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Adnan</forename><surname>Esmail</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Michael</forename><surname>Equi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chelsea</forename><surname>Finn</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Niccolo</forename><surname>Fusai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lachy</forename><surname>Groom</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Karol</forename><surname>Hausman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Brian</forename><surname>Ichter</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Szymon</forename><surname>Jakubczak</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tim</forename><surname>Jones</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liyiming</forename><surname>Ke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sergey</forename><surname>Levine</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Adrian</forename><surname>Li-Bell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mohith</forename><surname>Mothukuri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Suraj</forename><surname>Nair</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Karl</forename><surname>Pertsch</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lucy</forename><forename type="middle">Xiaoyang</forename><surname>Shi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">James</forename><surname>Tanner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Quan</forename><surname>Vuong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Anna</forename><surname>Walling</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Haohuan</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ury</forename><surname>Zhilinsky</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2410.24164</idno>
+		<title level="m">A vision-language-action flow model for general robot control</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Learning from all vehicles</title>
+		<author>
+			<persName><forename type="first">Dian</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Philipp</forename><surname>Krähenbühl</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Learning to drive from a world on rails</title>
+		<author>
+			<persName><forename type="first">Dian</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vladlen</forename><surname>Koltun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Philipp</forename><surname>Krähenbühl</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Driving with LLMs: fusing object-level vector modality for explainable autonomous driving</title>
+		<author>
+			<persName><forename type="first">Long</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oleg</forename><surname>Sinavski</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jan</forename><surname>Hünermann</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alice</forename><surname>Karnsund</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andrew</forename><forename type="middle">James</forename><surname>Willmott</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Danny</forename><surname>Birch</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Maund</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jamie</forename><surname>Shotton</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">ICRA</title>
+		<imprint>
+			<biblScope unit="issue">2</biblScope>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b10">
+	<analytic>
+		<title level="a" type="main">How far are we to gpt-4v? closing the gap to commercial multimodal models with open-source suites</title>
+		<author>
+			<persName><forename type="first">Zhe</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weiyun</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shenglong</forename><surname>Hao Tian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhangwei</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Erfei</forename><surname>Gao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenwen</forename><surname>Cui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kongzhi</forename><surname>Tong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiapeng</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zheng</forename><surname>Luo</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Ma</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Science China Information Sciences</title>
+		<imprint>
+			<biblScope unit="issue">4</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Internvl: Scaling up vision foundation models and aligning for generic visual-linguistic tasks</title>
+		<author>
+			<persName><forename type="first">Zhe</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiannan</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenhai</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weijie</forename><surname>Su</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guo</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sen</forename><surname>Xing</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Muyan</forename><surname>Zhong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qinglong</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xizhou</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lewei</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bin</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ping</forename><surname>Luo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tong</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Qiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jifeng</forename><surname>Dai</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page">4</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b12">
+	<monogr>
+		<title level="m" type="main">Transfuser: Imitation with transformer-based sensor fusion for autonomous driving</title>
+		<author>
+			<persName><forename type="first">Kashyap</forename><surname>Chitta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aditya</forename><surname>Prakash</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bernhard</forename><surname>Jaeger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zehao</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Katrin</forename><surname>Renz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andreas</forename><surname>Geiger</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<publisher>IEEE T-PAMI</publisher>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="page">3</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Receive, reason, and react: Drive as you say with large language models in autonomous vehicles</title>
+		<author>
+			<persName><forename type="first">Can</forename><surname>Cui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yunsheng</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xu</forename><surname>Cao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenqian</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ziran</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">ITS Magazine</title>
+		<imprint>
+			<biblScope unit="issue">2</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Drive like a human: Rethinking autonomous driving with large language models</title>
+		<author>
+			<persName><forename type="first">Fu</forename><surname>Daocheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Xin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wen</forename><surname>Licheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dou</forename><surname>Min</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Cai</forename><surname>Pinlong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qiao</forename><surname>Shi Botian</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Yu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">WACV Workshops</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Imagenet: A large-scale hierarchical image database</title>
+		<author>
+			<persName><forename type="first">Jia</forename><surname>Deng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wei</forename><surname>Dong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Richard</forename><surname>Socher</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kai</forename><surname>Li Jia Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Fei-Fei</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2009">2009</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b16">
+	<monogr>
+		<title level="m" type="main">Qlora: Efficient finetuning of quantized llms</title>
+		<author>
+			<persName><forename type="first">Tim</forename><surname>Dettmers</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Artidoro</forename><surname>Pagnoni</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ari</forename><surname>Holtzman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Luke</forename><surname>Zettlemoyer</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b17">
+	<monogr>
+		<author>
+			<persName><forename type="first">Alexey</forename><surname>Dosovitskiy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">German</forename><surname>Ros</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Felipe</forename><surname>Codevilla</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Antonio</forename><surname>Lopez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vladlen</forename><surname>Koltun</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Carla</surname></persName>
+		</author>
+		<title level="m">An open urban driving simulator</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b18">
+	<monogr>
+		<title level="m" type="main">Kyber-e2e submission to cvpr&apos;s carla autonomous driving challenge</title>
+		<author>
+			<persName><forename type="first">Mohammed</forename><surname>Elmahgiubi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fazel</forename><surname>Arasteh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wang</forename><surname>Zhitao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuanxin</forename><surname>Zhong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hamidreza</forename><surname>Mirkhani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weize</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhan</forename><surname>Qu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zizhao</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kasra</forename><surname>Rezaee</surname></persName>
+		</author>
+		<imprint/>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b19">
+	<analytic>
+		<title level="a" type="main">Mini-internvl: a flexible-transfer pocket multi-modal model with 5% parameters and 90% performance</title>
+		<author>
+			<persName><forename type="first">Zhangwei</forename><surname>Gao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhe</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Erfei</forename><surname>Cui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yiming</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weiyun</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jinguo</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shenglong</forename><surname>Hao Tian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junjun</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xizhou</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Zhu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Visual Intelligence</title>
+		<imprint>
+			<biblScope unit="issue">4</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Deep residual learning for image recognition</title>
+		<author>
+			<persName><forename type="first">Kaiming</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiangyu</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shaoqing</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jian</forename><surname>Sun</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b21">
+	<analytic>
+		<title level="a" type="main">LoRA: Low-rank adaptation of large language models</title>
+		<author>
+			<persName><forename type="first">Edward</forename><forename type="middle">J</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yelong</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Phillip</forename><surname>Wallis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zeyuan</forename><surname>Allen-Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuanzhi</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shean</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lu</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weizhu</forename><surname>Chen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CoRL</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b22">
+	<analytic>
+		<title level="a" type="main">St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning</title>
+		<author>
+			<persName><forename type="first">Shengchao</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Penghao</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongyang</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junchi</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dacheng</forename><surname>Tao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Planning-oriented autonomous driving</title>
+		<author>
+			<persName><forename type="first">Yihan</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiazhi</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Keyu</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chonghao</forename><surname>Sima</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xizhou</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Siqi</forename><surname>Chai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Senyao</forename><surname>Du</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianwei</forename><surname>Lin</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="page">6</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b24">
+	<monogr>
+		<author>
+			<persName><forename type="first">Jyh-Jing</forename><surname>Hwang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Runsheng</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hubert</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wei-Chih</forename><surname>Hung</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jingwei</forename><surname>Ji</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kristy</forename><surname>Choi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Di</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tong</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Paul</forename><surname>Covington</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Benjamin</forename><surname>Sapp</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yin</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">James</forename><surname>Guo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dragomir</forename><surname>Anguelov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mingxing</forename><surname>Tan</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2410.23262</idno>
+		<title level="m">Emma: End-to-end multimodal model for autonomous driving</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page">2</biblScope>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b25">
+	<analytic>
+		<title level="a" type="main">Hidden biases of end-to-end driving models</title>
+		<author>
+			<persName><forename type="first">Bernhard</forename><surname>Jaeger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kashyap</forename><surname>Chitta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andreas</forename><surname>Geiger</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2008">2023. 2, 6, 8</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b26">
+	<monogr>
+		<author>
+			<persName><forename type="first">Bernhard</forename><surname>Jaeger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kashyap</forename><surname>Chitta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Dauner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Katrin</forename><surname>Renz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andreas</forename><surname>Geiger</surname></persName>
+		</author>
+		<ptr target="https://github.com/autonomousvision/carlagarage/blob/leaderboard2/docs/" />
+		<title level="m">Common Mistakes in Benchmarking Autonomous Driving</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note>common mistakes in benchmarking ad.md</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b27">
+	<analytic>
+		<title level="a" type="main">DriveAdapter: breaking the coupling barrier of perception and planning in end-to-end autonomous driving</title>
+		<author>
+			<persName><forename type="first">Xiaosong</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yulu</forename><surname>Gao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junchi</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Patrick</forename><forename type="middle">Langechuan</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongyang</forename><surname>Li</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="page">6</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b28">
+	<analytic>
+		<title level="a" type="main">Think twice before driving: Towards scalable decoders for end-to-end autonomous driving</title>
+		<author>
+			<persName><forename type="first">Xiaosong</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Penghao</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiangwei</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Conghui</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junchi</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongyang</forename><surname>Li</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="page">6</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b29">
+	<analytic>
+		<title level="a" type="main">Bench2drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving</title>
+		<author>
+			<persName><forename type="first">Xiaosong</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenjie</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qifeng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhiyuan</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junchi</forename><surname>Yan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">NeurIPS Datasets and Benchmarks</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page">7</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Vad: Vectorized scene representation for efficient autonomous driving</title>
+		<author>
+			<persName><forename type="first">Bo</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shaoyu</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qing</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bencheng</forename><surname>Liao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiajie</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Helong</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qian</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenyu</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chang</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinggang</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="page">6</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b31">
+	<analytic>
+		<title level="a" type="main">Openvla: An opensource vision-language-action model</title>
+		<author>
+			<persName><forename type="first">Jin</forename><surname>Moo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Karl</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Siddharth</forename><surname>Pertsch</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ted</forename><surname>Karamcheti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ashwin</forename><surname>Xiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Suraj</forename><surname>Balakrishna</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rafael</forename><surname>Nair</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ethan</forename><surname>Rafailov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Grace</forename><surname>Foster</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pannag</forename><surname>Lam</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Quan</forename><surname>Sanketi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Thomas</forename><surname>Vuong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Benjamin</forename><surname>Kollar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Russ</forename><surname>Burchfiel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dorsa</forename><surname>Tedrake</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sergey</forename><surname>Sadigh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Percy</forename><surname>Levine</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chelsea</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Finn</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CoRL</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b32">
+	<analytic>
+		<title level="a" type="main">METEOR: An automatic metric for MT evaluation with high levels of correlation with human judgments</title>
+		<author>
+			<persName><forename type="first">Alon</forename><surname>Lavie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Abhaya</forename><surname>Agarwal</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ACL Workshop</title>
+		<imprint>
+			<date type="published" when="2007">2007</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b33">
+	<monogr>
+		<title level="m" type="main">A comprehensive evaluation of four end-to-end ai autopilots using cctest and the carla leaderboard</title>
+		<author>
+			<persName><forename type="first">Changwen</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Joseph</forename><surname>Sifakis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rongjie</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jian</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2501.12090</idno>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b34">
+	<analytic>
+		<title level="a" type="main">Think2drive: Efficient reinforcement learning by thinking in latent world model for quasi-realistic autonomous driving (in carla-v2)</title>
+		<author>
+			<persName><forename type="first">Qifeng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaosong</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shaobo</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junchi</forename><surname>Yan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="page">7</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b35">
+	<analytic>
+		<title level="a" type="main">Visual instruction tuning</title>
+		<author>
+			<persName><forename type="first">Haotian</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chunyuan</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qingyang</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yong Jae</forename><surname>Lee</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">NeurIPS</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b36">
+	<monogr>
+		<author>
+			<persName><forename type="first">Haotian</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chunyuan</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuheng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bo</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuanhan</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sheng</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yong Jae</forename><surname>Lee</surname></persName>
+		</author>
+		<title level="m">Llava-next: Improved reasoning, ocr, and world knowledge</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page">4</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b37">
+	<analytic>
+		<title level="a" type="main">Decoupled weight decay regularization</title>
+		<author>
+			<persName><forename type="first">Ilya</forename><surname>Loshchilov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Frank</forename><surname>Hutter</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICLR</title>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b38">
+	<monogr>
+		<title level="m" type="main">Can LVLMs obtain a drivers license? a benchmark towards reliable AGI for autonomous driving</title>
+		<author>
+			<persName><forename type="first">Yuhang</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yichen</forename><surname>Yao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiadong</forename><surname>Tu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiangnan</forename><surname>Shao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuexin</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinge</forename><surname>Zhu</surname></persName>
+		</author>
+		<idno>arXiv, 2409.02914</idno>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b39">
+	<monogr>
+		<title level="m" type="main">Video token sparsification for efficient multimodal LLMs in autonomous driving</title>
+		<author>
+			<persName><forename type="first">Yunsheng</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Amr</forename><surname>Abdelraouf</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rohit</forename><surname>Gupta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ziran</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kyungtae</forename><surname>Han</surname></persName>
+		</author>
+		<idno>arXiv, 2409.11182</idno>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b40">
+	<analytic>
+		<title level="a" type="main">LaMPilot: an open benchmark dataset for autonomous driving with language model programs</title>
+		<author>
+			<persName><forename type="first">Yunsheng</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Can</forename><surname>Cui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xu</forename><surname>Cao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenqian</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Peiran</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Juanwu</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Amr</forename><surname>Abdelraouf</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rohit</forename><surname>Gupta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kyungtae</forename><surname>Han</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aniket</forename><surname>Bera</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">James</forename><forename type="middle">M</forename><surname>Rehg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ziran</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b41">
+	<analytic>
+		<title level="a" type="main">GPT-Driver: Learning to drive with gpt</title>
+		<author>
+			<persName><forename type="first">Jiageng</forename><surname>Mao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuxi</forename><surname>Qian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hang</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yue</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">NIPS Workshops</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b42">
+	<analytic>
+		<title level="a" type="main">A language agent for autonomous driving</title>
+		<author>
+			<persName><forename type="first">Jiageng</forename><surname>Mao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junjie</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuxi</forename><surname>Qian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Marco</forename><surname>Pavone</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yue</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">COLM</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b43">
+	<analytic>
+		<title level="a" type="main">LingoQA: video question answering for autonomous driving</title>
+		<author>
+			<persName><forename type="first">Ana-Maria</forename><surname>Marcu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Long</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jan</forename><surname>Hünermann</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alice</forename><surname>Karnsund</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Benoit</forename><surname>Hanotte</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Prajwal</forename><surname>Chidananda</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Saurabh</forename><surname>Nair</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vijay</forename><surname>Badrinarayanan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alex</forename><surname>Kendall</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jamie</forename><surname>Shotton</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Elahe</forename><surname>Arani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oleg</forename><surname>Sinavski</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page">2</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b44">
+	<analytic>
+		<title level="a" type="main">NuScenes-QA: A multi-modal visual question answering benchmark for autonomous driving scenario</title>
+		<author>
+			<persName><forename type="first">Tianwen</forename><surname>Qian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jingjing</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Linhai</forename><surname>Zhuo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Jiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu-Gang</forename><surname>Jiang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">AAAI</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page">2</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b45">
+	<monogr>
+		<title level="m" type="main">Learning transferable visual models from natural language supervision</title>
+		<author>
+			<persName><forename type="first">Alec</forename><surname>Radford</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jong</forename><forename type="middle">Wook</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chris</forename><surname>Hallacy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aditya</forename><surname>Ramesh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Gabriel</forename><surname>Goh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sandhini</forename><surname>Agarwal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Girish</forename><surname>Sastry</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Amanda</forename><surname>Askell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pamela</forename><surname>Mishkin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jack</forename><surname>Clark</surname></persName>
+		</author>
+		<idno>arXiv.org, 2103.00020, 2021. 7</idno>
+		<imprint/>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b46">
+	<monogr>
+		<title level="m" type="main">Vinicius Gustierrez Neves, Denis Fernando Wolf, and Fernando Santos Os orio. A hybrid autonomous driving navigation architecture for the 2024 carla autonomous driving challenge</title>
+		<author>
+			<persName><forename type="first">Alberto</forename><surname>Luis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Iago</forename><forename type="middle">Pachˆeco</forename><surname>Rosero</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ana</forename><forename type="middle">Huaman</forename><surname>Gomes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Victor</forename><surname>Reyna</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sillerico</forename><surname>Hugo</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Justo</surname></persName>
+		</author>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="page">7</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b47">
+	<monogr>
+		<author>
+			<persName><forename type="first">Sha</forename><surname>Hao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yao</forename><surname>Mu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuxuan</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chenfeng</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ping</forename><surname>Luo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eben</forename><surname>Shengbo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Masayoshi</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wei</forename><surname>Tomizuka</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mingyu</forename><surname>Zhan</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Ding</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Languagempc</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2310.03026</idno>
+		<title level="m">Large language models as decision makers for autonomous driving</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b48">
+	<analytic>
+		<title level="a" type="main">Safety-enhanced autonomous driving using interpretable sensor fusion transformer</title>
+		<author>
+			<persName><forename type="first">Hao</forename><surname>Shao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Letian</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ruobing</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongsheng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Liu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CoRL</title>
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b49">
+	<analytic>
+		<title level="a" type="main">Reasonnet: End-to-end driving with temporal and global reasoning</title>
+		<author>
+			<persName><forename type="first">Hao</forename><surname>Shao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Letian</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ruobing</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Steven</forename><forename type="middle">L</forename><surname>Waslander</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongsheng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Liu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b50">
+	<analytic>
+		<title level="a" type="main">Lmdrive: Closed-loop end-toend driving with large language models</title>
+		<author>
+			<persName><forename type="first">Hao</forename><surname>Shao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuxuan</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Letian</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Steven</forename><forename type="middle">L</forename><surname>Waslander</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongsheng</forename><surname>Li</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page">2</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b51">
+	<analytic>
+		<title level="a" type="main">Real-time single image and video super-resolution using an efficient sub-pixel convolutional neural network</title>
+		<author>
+			<persName><forename type="first">Wenzhe</forename><surname>Shi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jose</forename><surname>Caballero</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ferenc</forename><surname>Huszar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Johannes</forename><surname>Totz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andrew</forename><forename type="middle">P</forename><surname>Aitken</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rob</forename><surname>Bishop</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Rueckert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zehan</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">In CVPR</title>
+		<imprint>
+			<biblScope unit="issue">4</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b52">
+	<analytic>
+		<title level="a" type="main">DriveLM: driving with graph visual question answering</title>
+		<author>
+			<persName><forename type="first">Chonghao</forename><surname>Sima</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Katrin</forename><surname>Renz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kashyap</forename><surname>Chitta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhang</forename><surname>Hanxue</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chengen</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jens</forename><surname>Beißwenger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ping</forename><surname>Luo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andreas</forename><surname>Geiger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongyang</forename><surname>Li</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2006">2024. 1, 2, 3, 5, 6</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b53">
+	<monogr>
+		<title level="m" type="main">Online: accessed 18</title>
+		<author>
+			<persName><surname>Tesla</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Tesla</surname></persName>
+		</author>
+		<ptr target="https://www.tesla.com/autopilot" />
+		<imprint>
+			<date type="published" when="2014-10">2014. -October-2019. 2</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b54">
+	<analytic>
+		<title level="a" type="main">DriveVLM: the convergence of autonomous driving and large vision-language models</title>
+		<author>
+			<persName><forename type="first">Xiaoyu</forename><surname>Tian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junru</forename><surname>Gu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bailin</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yicheng</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhiyong</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kun</forename><surname>Zhan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Peng</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xianpeng</forename><surname>Lang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hang</forename><surname>Zhao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CoRL</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b55">
+	<analytic>
+		<title level="a" type="main">Congested traffic states in empirical observations and microscopic simulations</title>
+		<author>
+			<persName><forename type="first">Martin</forename><surname>Treiber</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ansgar</forename><surname>Hennecke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dirk</forename><surname>Helbing</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Physical Review E</title>
+		<imprint>
+			<biblScope unit="volume">62</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="1805" to="1824" />
+			<date type="published" when="2000">2000</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b56">
+	<analytic>
+		<title level="a" type="main">Cider: Consensus-based image description evaluation</title>
+		<author>
+			<persName><forename type="first">Ramakrishna</forename><surname>Vedantam</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lawrence</forename><surname>Zitnick</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Devi</forename><surname>Parikh</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b57">
+	<monogr>
+		<title level="m" type="main">Qwen2-vl: Enhancing vision-language model&apos;s perception of the world at any resolution</title>
+		<author>
+			<persName><forename type="first">Peng</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shuai</forename><surname>Bai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sinan</forename><surname>Tan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shijie</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhihao</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jinze</forename><surname>Bai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Keqin</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuejing</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jialin</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenbin</forename><surname>Ge</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kai</forename><surname>Dang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mengfei</forename><surname>Du</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuancheng</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rui</forename><surname>Men</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dayiheng</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chang</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jingren</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junyang</forename><surname>Lin</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2409.12191</idno>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b58">
+	<monogr>
+		<title level="m" type="main">DriveCoT: integrating chain-of-thought reasoning with end-to-end driving</title>
+		<author>
+			<persName><forename type="first">Tianqi</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Enze</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ruihang</forename><surname>Chu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenguo</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ping</forename><surname>Luo</surname></persName>
+		</author>
+		<idno>arXiv, 2403.16996</idno>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b59">
+	<monogr>
+		<title level="m" type="main">DriveMLM: aligning multimodal large language models with behavioral planning states for autonomous driving</title>
+		<author>
+			<persName><forename type="first">Wenhai</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiangwei</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chuanyang</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Haoming</forename><surname>Zou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jianan</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenwen</forename><surname>Tong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Wen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Silei</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hanming</forename><surname>Deng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhiqi</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lewei</forename><surname>Hao Tian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xizhou</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaogang</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jifeng</forename><surname>Qiao</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Dai</surname></persName>
+		</author>
+		<idno>arXiv, 2312.09245</idno>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b60">
+	<analytic>
+		<title level="a" type="main">DiLu: a knowledge-driven approach to autonomous driving with large language models</title>
+		<author>
+			<persName><forename type="first">Licheng</forename><surname>Wen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daocheng</forename><surname>Fu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xin</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinyu</forename><surname>Cai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">A</forename><surname>Tao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pinlong</forename><surname>Cai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Min</forename><surname>Dou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Botian</forename><surname>Shi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liang</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Qiao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICLR</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b61">
+	<monogr>
+		<title level="m" type="main">Trajectory-guided control prediction for endto-end autonomous driving: A simple yet strong baseline</title>
+		<author>
+			<persName><forename type="first">Peng</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaosong</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Li</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junchi</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongyang</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Qiao</surname></persName>
+		</author>
+		<imprint>
+			<biblScope unit="page">6</biblScope>
+		</imprint>
+	</monogr>
+	<note>In NeurIPS, 2022. 2, 7</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b62">
+	<analytic>
+		<title level="a" type="main">DriveGPT4: Interpretable end-to-end autonomous driving via large language model</title>
+		<author>
+			<persName><forename type="first">Zhenhua</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yujia</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Enze</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhen</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yong</forename><surname>Guo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">Y</forename><surname>Kenneth</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenguo</forename><surname>Wong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hengshuang</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Zhao</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">RA-L, 2023</title>
+		<imprint/>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b63">
+	<monogr>
+		<author>
+			<persName><forename type="first">An</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Baosong</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Binyuan</forename><surname>Hui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bo</forename><surname>Zheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bowen</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chang</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chengpeng</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chengyuan</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dayiheng</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fei</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guanting</forename><surname>Dong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Haoran</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Huan</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jialong</forename><surname>Tang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jialin</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jian</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jianhong</forename><surname>Tu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jianwei</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jianxin</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jin</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jingren</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jinze</forename><surname>Bai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jinzheng</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junyang</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kai</forename><surname>Dang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Keming</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Keqin</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kexin</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mei</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mingfeng</forename><surname>Xue</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Na</forename><surname>Ni</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pei</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Peng</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ru</forename><surname>Peng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rui</forename><surname>Men</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ruize</forename><surname>Gao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Runji</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shijie</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shuai</forename><surname>Bai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sinan</forename><surname>Tan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianhang</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianhao</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianyu</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenbin</forename><surname>Ge</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaodong</forename><surname>Deng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaohuan</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xingzhang</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinyu</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xipin</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuancheng</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Yao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yichang</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yu</forename><surname>Wan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yunfei</forename><surname>Chu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuqiong</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zeyu</forename><surname>Cui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenru</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhihao</forename><surname>Fan</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2407.10671</idno>
+		<title level="m">Qwen2 technical report</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b64">
+	<monogr>
+		<author>
+			<persName><surname>Jiang-Tian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ze</forename><surname>Zhai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jihao</forename><surname>Feng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yongqiang</forename><surname>Du</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiang-Jiang</forename><surname>Mao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zichang</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yifu</forename><surname>Tan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaoqing</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jingdong</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Wang</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2305.10430</idno>
+		<title level="m">Rethinking the open-loop evaluation of endto-end autonomous driving in nuscenes</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="page">6</biblScope>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b65">
+	<analytic>
+		<title level="a" type="main">Arijit Ray, and Eshed Ohn-Bar. Feedback-guided autonomous driving</title>
+		<author>
+			<persName><forename type="first">Jimuyang</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zanming</forename><surname>Huang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page">2</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b66">
+	<monogr>
+		<title level="m" type="main">Tackling carla leaderboard 2.0 with endto-end imitation learning</title>
+		<author>
+			<persName><forename type="first">Julian</forename><surname>Zimmerlin</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+		<respStmt>
+			<orgName>University of Tübingen</orgName>
+		</respStmt>
+	</monogr>
+	<note type="report_type">Technical report</note>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b67">
+	<analytic>
+		<title level="a" type="main">Hidden biases of end-toend driving datasets</title>
+		<author>
+			<persName><forename type="first">Julian</forename><surname>Zimmerlin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jens</forename><surname>Beißwenger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bernhard</forename><surname>Jaeger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andreas</forename><surname>Geiger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kashyap</forename><surname>Chitta</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR Workshops</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="page">7</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted"  xml:id="b68">
+	<analytic>
+		<title level="a" type="main">RT-2: Vision-language-action models transfer web knowledge to robotic control</title>
+		<author>
+			<persName><forename type="first">Brianna</forename><surname>Zitkovich</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianhe</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sichun</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Peng</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ted</forename><surname>Xiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fei</forename><surname>Xia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jialin</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Paul</forename><surname>Wohlhart</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stefan</forename><surname>Welker</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CoRL</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

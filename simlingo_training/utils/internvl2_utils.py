@@ -105,13 +105,19 @@ def get_custom_chat_template(conversations: List[Dict], tokenizer, encoder_varia
     IMG_CONTEXT_TOKEN='<IMG_CONTEXT>'
     IMG_TOKEN = '<image>'
 
-    cache_dir = f"{cache_root_dir}/{(encoder_variant.split('/')[1])}"
-    # get absolute path from workspace dir not wokring dir
-    cache_dir = to_absolute_path(cache_dir)
-    model_path = f"{cache_dir}/conversation.py"
-    if not os.path.exists(model_path):
-        from huggingface_hub import snapshot_download
-        snapshot_download(repo_id=encoder_variant, local_dir=cache_dir)
+    # Check if encoder_variant is an absolute path (local model) or a HuggingFace repo ID
+    if os.path.isabs(encoder_variant):
+        # Use the local path directly
+        model_path = f"{encoder_variant}/conversation.py"
+    else:
+        # HuggingFace repo ID - use cache directory
+        cache_dir = f"{cache_root_dir}/{(encoder_variant.split('/')[1])}"
+        # get absolute path from workspace dir not wokring dir
+        cache_dir = to_absolute_path(cache_dir)
+        model_path = f"{cache_dir}/conversation.py"
+        if not os.path.exists(model_path):
+            from huggingface_hub import snapshot_download
+            snapshot_download(repo_id=encoder_variant, local_dir=cache_dir)
         
     #import from file from model_path
     spec = importlib.util.spec_from_file_location('get_conv_template', model_path)
